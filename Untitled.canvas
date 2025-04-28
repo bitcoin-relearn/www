@@ -1,0 +1,26 @@
+{
+	"nodes":[
+		{"id":"2c0402063565df4c","type":"text","text":"strategia di detenzione","x":-440,"y":-600,"width":250,"height":60},
+		{"id":"693a59bfa0abb26a","type":"text","text":"Backup seed","x":-440,"y":-500,"width":250,"height":60},
+		{"id":"5373a947040bea62","type":"text","text":"Wallet","x":-440,"y":-400,"width":250,"height":60},
+		{"id":"ecec40b55899f290","type":"text","text":"sicurezza individuale","x":-440,"y":-300,"width":250,"height":60},
+		{"id":"5a444a1aa6d82164","type":"text","text":"sicurezza informatica","x":-440,"y":-200,"width":250,"height":60},
+		{"id":"0d35453b324d8749","type":"text","text":"privacy","x":-440,"y":-100,"width":250,"height":60},
+		{"id":"1010063c8f5ebe5f","type":"text","text":"successione","x":-440,"y":0,"width":250,"height":60},
+		{"id":"aa15eeb3a32cfdb0","type":"text","text":"","x":-100,"y":-470,"width":250,"height":60},
+		{"id":"4758bd7b063aeb0a","type":"text","text":"","x":-100,"y":-530,"width":250,"height":60},
+		{"id":"b1bec8fc02bdecc4","x":-440,"y":300,"width":250,"height":60,"type":"text","text":"Complessità"},
+		{"id":"db925b2a58a34c6c","x":-440,"y":200,"width":250,"height":60,"type":"text","text":"Inaccessibilità"},
+		{"id":"6f313217629748d0","x":-440,"y":400,"width":250,"height":60,"type":"text","text":"Aggressione"}
+	],
+	"edges":[
+		{"id":"976e816ce42f5bea","fromNode":"ecec40b55899f290","fromSide":"bottom","toNode":"5a444a1aa6d82164","toSide":"top"},
+		{"id":"e489657011ce45aa","fromNode":"2c0402063565df4c","fromSide":"bottom","toNode":"693a59bfa0abb26a","toSide":"top"},
+		{"id":"c30fc8bd658fe5e5","fromNode":"693a59bfa0abb26a","fromSide":"bottom","toNode":"5373a947040bea62","toSide":"top"},
+		{"id":"665be96d55ea4231","fromNode":"5373a947040bea62","fromSide":"bottom","toNode":"ecec40b55899f290","toSide":"top"},
+		{"id":"757bea93620ee5d1","fromNode":"5a444a1aa6d82164","fromSide":"bottom","toNode":"0d35453b324d8749","toSide":"top"},
+		{"id":"4f5cf6c80740593c","fromNode":"0d35453b324d8749","fromSide":"bottom","toNode":"1010063c8f5ebe5f","toSide":"top"},
+		{"id":"d344e5a2e8950a78","fromNode":"693a59bfa0abb26a","fromSide":"right","toNode":"4758bd7b063aeb0a","toSide":"left"},
+		{"id":"67d2cd01fde56f97","fromNode":"693a59bfa0abb26a","fromSide":"right","toNode":"aa15eeb3a32cfdb0","toSide":"left"}
+	]
+}
