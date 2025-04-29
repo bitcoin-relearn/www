@@ -34,20 +34,20 @@ Ma come si fa ad elaborare una strategia? Da dove si comincia? Il mio approccio 
 
 • Seed:
 - Trascrizione su piastra metallica
-- ==Utilizzo della passphrase==
+- Utilizzo della passphrase
 - Copie del seed (anch'esse su piastre metalliche) conservate in luoghi sicuri (possibilmente lontani tra loro e separate sia dal backup dalla passphrase che dal/i wallet).
 - Trasferimento di conoscenza e dei processi agli eredi.
 
 • PIN:
 - Trascrizione su piastra metallica
-- ==Utilizzo del Trick PIN==
+- Utilizzo del Trick PIN
 - Copie del PIN (anch'esse su piastre metalliche) conservate in luoghi sicuri (possibilmente lontani tra loro e separate sia dal backup del seed che dal backup dalla passphrase).
 
 • Persona:
 - Conoscenza e adozione di buone pratiche di operatività con bitcoin
-- Conoscenza e adozione di buone pratiche di ==privacy personale==
-- Conoscenza e adozione di buone pratiche di ==sicurezza informatica==
-- ==Installazione e utilizzo di un nodo privato==
+- Conoscenza e adozione di buone pratiche di privacy personale
+- Conoscenza e adozione di buone pratiche di sicurezza informatica
+- Installazione e utilizzo di un nodo privato
 - Utilizzo di un PC offline (mai collegato ad internet), dedicato all'operatività
 - Processi di verifica periodica dei backup
 - Processi di trasferimento periodica di conoscenza agli eredi
@@ -110,12 +110,7 @@ A qualunque account generato dalle 24 parole può essere aggiunta una passphrase
 Attenzione: una volta che abbiamo inserito la passphrase nel Coldcard, è possibile che un attaccante in possesso del vero PIN possa andare a leggere le 24 parole che forniscono l'accesso a quell'account, come abbiamo già visto nel caso di un normale account di 24 parole. Per questo motivo, la passphrase non viene salvata sul Coldcard, ma dovrà essere inserita manualmente (impostazione di default) ad ogni accensione.
 
 ##### Level 3: Nodo privato e difesa della privacy
-==consolidamento e analisi delle transazioni==
-
-
-
-
-
+==consolidamento e analisi delle transazioni, CHE VEDREMO NEI CAPITOLI SUCCESSIVI==
 
 
 
