@@ -41,7 +41,7 @@ Per prepararsi ad operare, l'installazione di Sparrow Wallet è sicuramente la p
 La soluzione Standalone è preferibile per il fatto che può anche essere copiata su una chiavetta USB ed eseguita direttamente da lì, oltre che spostata semplicemente muovendo la cartella contenente Sparrow Wallet nella posizione che si preferisce, per poi continuare ad eseguire Sparrow Wallet dalla nuova posizione e senza alcun problema.
 
 > [!TRY]+ Pratica: Installazione di Sparrow Wallet
-> ![[05 - Pratica - Installazione di Sparrow Wallet]]
+> ![[01 - Pratica - Installazione di Sparrow Wallet]]
 
 ## Sparrow Wallet: collegamento al Coldcard
 
@@ -53,7 +53,7 @@ Faccio notara ancora che da una differente chiave pubblica principale si generer
 Ora abbiamo capito di dover esportare la chiave pubblica principale dal Coldcard e importarla su Sparrow Wallet, quindi possiamo passare alla pratica.
 
 > [!TRY]+ Pratica: Collegamento del Coldcard a Sparrow Wallet
-> ![[06 - Pratica - Collegamento del Coldcard a Sparrow Wallet]]
+> ![[02 - Pratica - Collegamento del Coldcard a Sparrow Wallet]]
 
 Si noti che è anche possibile collegare a Sparrow un qualunque altro Wallet, a patto di conoscere il PIN (per sbloccarlo) e la procedura per il collegamento (solitamente presente sul sito di Sparrow Wallet e sul sito del produttore di quel Wallet).
 
