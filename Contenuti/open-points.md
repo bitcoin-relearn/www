@@ -4,11 +4,8 @@ Il dove si trova implica l'introduzione del concetto di *architettura*, quindi c
 
 Il *valore* è di tipo energetico. Dobbiamo vedere *bitcoin* come *energia incapsulata*. Anche questo concetto importantissimo necessita di approfondire l'*architettura* e dobbiamo quindi posticiparlo.
 
-## Difendere le 24 parole
 
-Passphrase
+## Concetto di *infrastruttura*
 
-## 005 - Pratica - Uso del Trick PIN
+Nodo privato, convenienza, linee guida di come farlo e benefici/malefici correlati al modo scelto
 
-BIP-85
-Index Number

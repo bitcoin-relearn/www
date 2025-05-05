@@ -82,7 +82,6 @@ Riassumendo, una strategia che ritengo adottabile da chiunque, non può asteners
 | **Backup**        | Carta   | Metallo        | Metallo            | Metallo            |
 | **Trick PIN**     | No      | No             | Si                 | Si                 |
 | **Passphrase**    | No      | No             | No                 | Si                 |
-| **Nodo privato**  | No      | No             | No                 | No                 |
 | **Protezione da** | perdita | perdita        | perdita            | perdita            |
 |                   |         | danneggiamento | danneggianento     | danneggiamento     |
 |                   |         |                | coercizione wallet | coercizione wallet |
@@ -94,7 +93,7 @@ Avendo seguito le indicazioni fin'ora fornite da questo corso, ci troviamo già 
 
 Possibilmente, è meglio avere copie multiple di ciascun backup (Seed, PIN, eventuale Passphrase), senza mai conservarle nello stesso luogo, di modo che la perdita (comprende anche il furto) di una di queste informazioni non comprometta il patrimonio detenuto.
 
-##### Level 2: Passphrase
+##### Level 3: Passphrase
 
 La passphrase rappresenta una stringa aggiuntiva rispetto alle 24 parole che formano il seed. Tale stringa può contenere qualunque carattere e può avere una lunghezza arbitraria. L'utilizzo di tale stringa ci porta ad nuovo account, differente da quello che si ottiene utilizzando le 24 parole.
 
@@ -108,39 +107,27 @@ A qualunque account generato dalle 24 parole può essere aggiunta una passphrase
 
 Attenzione: una volta che abbiamo inserito la passphrase nel Coldcard, è possibile che un attaccante in possesso del vero PIN possa andare a leggere le 24 parole che forniscono l'accesso a quell'account, come abbiamo già visto nel caso di un normale account di 24 parole. Per questo motivo, la passphrase non viene salvata sul Coldcard, ma dovrà essere inserita manualmente (impostazione di default) ad ogni accensione.
 
-##### Level 3: Nodo privato e difesa della privacy
 
 
-==consolidamento e analisi delle transazioni, CHE VEDREMO NEI CAPITOLI SUCCESSIVI==
-
-xxx
-
-
-
-- ==Sistema di gestione patrimoniale (BIP85/Accounts?/Derivative paths?)==
-
-
-
-
-## ALTRE SEZIONI
-
-In questo capitolo mi piacerebbe esplorare anche altri aspetti della detenzione.
-Per esempio la gestione patrimoniale e l'eredità.
-
-La gestione patrimoniale tramite ==BIP-85==
-e l'eredità tramite ==derivation path==
+## ==ALTRE SEZIONI==
 
 Prima devo descrivere il derivation path -account- e poi descrivo il BIP85 -index-
 Questo perchè il BIP85 è opzionale, a cui per ciascun index si può applicare il derivation path -account-.
+
+Per ciascun caso, devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.
+
+## Gestione degli indirizzi (Derivation Path)
 
 Il derivation path serve ad organizzare meglio gli indirizzi in base agli scopi/usi.
 In sostanza, deriva diverse chiavi a partire dallo stesso seed (tante chiavi -> stesso seed).
 -Agisce a livello di chiavi / uso-
 
+## Gestione patrimoniale (BIP-85)
+
 il BIP85 serve a creare altri wallet da distribuire a diverse persone, tutti ricostruibili dallo stesso seed (tanti wallet -> stesso seed).
 -Agisce a livello di persona / wallet-
 
 
-Per ciascun caso, devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.
+---
 
 Non vorrei entrare nel merito teorico della crittografia, ma sarebbe utile passare il concetto che queste applicazioni, sono delle pure elaborazioni matematiche. Quindi non c'è limite a come, quante volte e a che livello possano essere applicate. Ci si possono creare infiinti "schemi", per qualunque tipo di esigenza.

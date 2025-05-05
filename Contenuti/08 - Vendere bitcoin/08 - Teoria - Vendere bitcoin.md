@@ -1,0 +1,1 @@
+Vendere possibilmente con lo stesso strumento da cui si ha comprato.
