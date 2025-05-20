@@ -107,27 +107,51 @@ A qualunque account generato dalle 24 parole può essere aggiunta una passphrase
 
 Attenzione: una volta che abbiamo inserito la passphrase nel Coldcard, è possibile che un attaccante in possesso del vero PIN possa andare a leggere le 24 parole che forniscono l'accesso a quell'account, come abbiamo già visto nel caso di un normale account di 24 parole. Per questo motivo, la passphrase non viene salvata sul Coldcard, ma dovrà essere inserita manualmente (impostazione di default) ad ogni accensione.
 
+A questo punto, se tutti i concetti sono stati appresi e si acquisisce autonomia mediante la pratica, avremo raggiungo un livello significativo di sicurezza nella detenzione del patrimonio bitcoin.
 
+## Funzione avanzata: Gestione degli indirizzi (Derivation Path)
 
-## ==ALTRE SEZIONI==
+Pur se opzionali, esistono delle funzioni avanzate per completare in modo esaustivo l'argomento.
 
-Prima devo descrivere il derivation path -account- e poi descrivo il BIP85 -index-
-Questo perchè il BIP85 è opzionale, a cui per ciascun index si può applicare il derivation path -account-.
+Prima di introdurre una complessità che potrebbe anche non essere richiesta, è necessario fare un riepilogo, per ridefinire con chiarezza e semplicità il punto di partenza.
 
-Per ciascun caso, devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.
+Fino a questo momento, abbiamo fatto l'assunzione che wallet e account fossero coincidenti: indipendentemente dal termine usato, indica il concetto che c'è una coppia di chiavi, privata e pubblica, che permettono di gestire tutte le transazioni.
+Ricordiamo che la chiave privata è stata creata a partire da una fonte di entropia, che contestualmente ci ha fornito le 24 parole di recupero; dalla chiave privata viene ricavata la chiave pubblica e dalla chiave pubblica vengono ricavati gli indirizzi.
 
-## Gestione degli indirizzi (Derivation Path)
+Ebbene, supponiamo ora di voler gestire, in modo compartimentato, differenti gruppi di indirizzi, senza il rischio che vengano a mescolarsi tra loro. Un esempio pratico potrebbe essere quello in cui una persona volesse trattare in modo separato e indipendente gli indirizzi su cui riceve satoshi acquistati da exchange centralizzati, dagli indirizzi su cui riceve satoshi direttamente da altri privati.
 
-Il derivation path serve ad organizzare meglio gli indirizzi in base agli scopi/usi.
-In sostanza, deriva diverse chiavi a partire dallo stesso seed (tante chiavi -> stesso seed).
--Agisce a livello di chiavi / uso-
+Lo stesso risultato lo potremmo ottenere creando un secondo wallet separato, ma questo comporterebbe un aumento della complessità, in quanto dovremmo preoccuparci di tutti gli aspetti di sicurezza che abbiamo visto fin'ora per un wallet.
 
-## Gestione patrimoniale (BIP-85)
+Il protocollo Bitcoin, implementa la funzione denominata **Derivation Path**, che utilizza sempre lo stesso wallet (e quindi un'unica seed phrase), ma che raggruppa interi set di indirizzi in differenti account. La comodità, sta nel fatto che a partire dalla stessa seed phrase, possiamo non solo ricostruire la coppia di chiavi master, ma possiamo anche ricostruire tutti i set di indirizzi, semplicemente specificando il numero dell'account.
 
-il BIP85 serve a creare altri wallet da distribuire a diverse persone, tutti ricostruibili dallo stesso seed (tanti wallet -> stesso seed).
--Agisce a livello di persona / wallet-
+Questo è reso possibile dalla matematica su cui bitcoin si fonda. Noi non vogliamo addentrarci nelle complessità matematiche, ma possiamo spiegare il concetto in modo semplice. A partire dalle chiavi principali, possiamo generare una coppia di chiavi figlie per ogni account, che a loro volta genereranno un differente set di indirizzi. In questo modo, possiamo compartimentare gli indirizzi bitcoin in account distinti, ma sempre ricostruibili a partire dalla stessa coppia di chiavi principali e quindi dalla stessa seed phrase.
 
+==a questo punto, nell'approfondimento, mi serve ripartire dal path con cui ho collegato il wallet a sparrow==
 
----
+==devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.==
 
-Non vorrei entrare nel merito teorico della crittografia, ma sarebbe utile passare il concetto che queste applicazioni, sono delle pure elaborazioni matematiche. Quindi non c'è limite a come, quante volte e a che livello possano essere applicate. Ci si possono creare infiinti "schemi", per qualunque tipo di esigenza.
+> [!TIP]+ Approfondimento: Gestione avanzata delle chiavi
+> [[01 - Approfondimenti - Gestione avanzata delle chiavi|Gestione avanzata delle chiavi]]
+
+## Funzione avanzata: Gestione dei seed (BIP-85)
+
+Supponiamo che si voglia implementare una gestione patrimoniale a livello di famiglia o di impresa. Vorremmo che ogni persona potesse avere il suo wallet, composto dalla coppia di chiavi principali e relativa seed phrase, e che potesse gestirlo come meglio crede, anche implementando i Derivation Path che abbiamo appena visto.
+
+Anche questo tipo di approccio trova soluzione nel protocollo Bitcoin. Rispetto al Derivation Path, questa funzionalità opera ad un livello più alto. A partire proprio dalla seed phrase principale, rende possibile la generazione di seed figlie, tutte ricostruibili in modo predicibile dal seed che le hanno generate.
+
+In questo modo, a partire da un wallet, ne potremmo generare tanti altri da distribuire alle persone che vogliamo coinvolgere nella nostra gestione patrimoniale. Ogni componente riceverebbe a tutti gli effetti un wallet indistinguibile da qualunque altro wallet. L'unica differenza è che sarà sempre possibile generare nuovamente questo seed a partire da quello principale. Questa caratteristica è però invisibile a qualunque osservatore esterno, compresa la persona che riceve wallet, se non opportunamente avvisata.
+
+I seed derivati dal principale sono identificati, da colui che li genera, mediante differenti index, che costituiscono i wallet da distribuire agli interessati. Il vantaggo di chi li riceve, è che viene in un certo senso sgravato dalla responsabilità di conservare in modo robusto il seed, in quanto esiste sempre un secondo metodo per ricavarlo. Lo svantaggio di questa funzione, è che se si perde il seed principale, anche tutti gli index associati non saranno più ricostruibili una volta persi.
+
+Questo sgravio di responsabilità, personalmente trovo che sia particolarmente indicato per distribuire dei wallet a minori o a famigliari alle prime armi.
+
+==metto il link al BIP-85==
+
+==a questo punto, nell'approfondimento, mi serve ripartire dal path con cui ho collegato il wallet a sparrow==
+
+==devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.==
+
+> [!TIP]+ Approfondimento: Gestione avanzata dei seed
+> [[02 - Approfondimenti - Gestione avanzata dei seed|Gestione avanzata dei seed]]
+
+Non vorrei entrare nel merito teorico della crittografia, ma sarebbe utile passare il concetto che queste applicazioni, sono delle pure elaborazioni matematiche. Significa che non c'è limite a come, quante volte e a che livello possano essere applicate. Si possono creare infiinti "schemi", per qualunque tipo di esigenza, dalla più semplice alla più complessa.
