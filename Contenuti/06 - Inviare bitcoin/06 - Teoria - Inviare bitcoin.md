@@ -56,14 +56,24 @@ L'utilizzo consapevole degli UTXO lo vedremo in questo modulo, mentre le implica
 
 Finalmente, ora abbiamo appreso tutti i concetti per poter passare alla pratica di preparare una transazione in uscita con Sparrow Wallet.
 
-==pratica==
-
-==approfondimento+pratica: creare transazioni con più input e più output==
+==pratica (prima faccio vedere un trasferimento semplice, da 1 addr a 1 addr)==
 
 ##### Calcolo delle fees
 
+==questa sezione la metto direttamente dentro alla pratica? Forse si...==
+
 ##### Firmare e propagare la transazione
+
+==anche questa va dentro alla pratica==
 
 ##### Verifica della transazionee
 
+==anche questa va dentro alla pratica==
+
 ##### Sbloccare la transazione, aumentando le fees
+
+==anche questa va dentro alla pratica==
+
+
+
+==approfondimento+pratica(?): creare transazioni con più input e più output. magari evito la pratica, ma faccio vedere solo come impostare la transazione.==
