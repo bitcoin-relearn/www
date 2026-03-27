@@ -21,11 +21,33 @@ main {
   justify-content: center; /* Centra verticalmente il contenuto */
   text-align: center; /* Allinea il testo al centro */
   color: white; /* Colore del testo */
+  padding: 50px 0;
+}
+
+main p {
+  color: grey;
+  font-style: italic;
+  margin-top: 0;
+}
+
+main p a {
+  color: lightgrey;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 1.2em;
+  font-style: normal;
+}
+
+main p a:hover {
+  color: #ffa500;
 }
 
 footer {
   flex: 0; /* Occupare solo lo spazio essenziale */
+  color: grey;
   text-align: center;
+  font-style: italic;
+  font-size: 0.85em;
   padding: 0 0;
   margin: 0; /* Assicurati che non ci siano margini */
 }
@@ -83,6 +105,7 @@ footer {
 }
 
 .about p {
+  color: lightgrey;
   font-size: 1.2em;
   margin-top: 20px;
   font-style: italic;
