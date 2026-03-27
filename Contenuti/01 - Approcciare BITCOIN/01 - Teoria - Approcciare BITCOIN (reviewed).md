@@ -48,7 +48,7 @@ Bitcoin è un po’ come la luna: ha **due facce**.
 
 Da qui si apre un mondo di concetti e argomenti, quindi procediamo con ordine. Partiamo dalla faccia più immediata: **Bitcoin come moneta**.
 
-## Concetto di moneta
+### Concetto di moneta
 #energia-incapsulata #detenzione
 
 Quando scriviamo _bitcoin_ con la _b_ minuscola, ci riferiamo alla moneta digitale, senza considerare l’infrastruttura che la supporta.
@@ -98,7 +98,7 @@ E questo ci porta ad altre due domande fondamentali:
 
 Ed è proprio da qui che ripartiamo!
 
-## Detenere bitcoin
+### Detenere bitcoin
 #chiavi-principali #wallet
 
 Per _detenere_ bitcoin serve una cosa ben precisa: una coppia di **chiavi principali** (_master keys_). Più precisamente:  
@@ -119,8 +119,9 @@ Dal momento che stiamo adottando un approccio **top-down**, partiamo proprio dal
 
 Ma prima di tutto, una domanda essenziale: **cos’è un wallet?**
 
-## Che cos'è un wallet
+## Wallet
 #software #hardware #vulnerabilità #air-gapped
+### Che cos'è un wallet
 
 Il **wallet** è lo strumento che ci permette di gestire i nostri bitcoin. È l’interfaccia tra noi e il nostro denaro digitale.
 
@@ -147,7 +148,7 @@ Adesso passiamo alla pratica:
 - **Prima creiamo le chiavi**  
 - **Poi capiamo cosa sono e a cosa servono**
 
-## Creare le chiavi
+### Creare le chiavi
 
 Se è la prima volta che usiamo il Coldcard, il primo passo è **impostare il PIN**.
 #### Creazione del PIN: prima linea di difesa
@@ -233,7 +234,7 @@ Queste due chiavi saranno la base per gestire i nostri bitcoin.
 
 Le **24 parole** che abbiamo annotato sono fondamentali: da loro, attraverso precisi passaggi matematici, si generano **la chiave privata principale** e **la chiave pubblica principale**, che servono per gestire **tutti** i bitcoin associati a queste chiavi.
 
-## Difendere le 24 parole
+### Difendere le 24 parole
 #negazione-plausibile #passphrase #stringa-alfanumerica #brute-force #trick-PIN
 
 #### Cosa succede se perdiamo le 24 parole?
@@ -312,7 +313,7 @@ Se al momento non avete voglia di entrare troppo nei dettagli, vi basta sapere c
 > [!TIP]+ Approfondimento: Relazione tra le chiavi e le 24 parole
 > ![[02 - Approfondimenti - Relazione tra le chiavi e le 24 parole]]
 
-## Difendere il Coldcard
+### Difendere il Coldcard
 
 ==faccio vedere che posso mostrare a display le 24 parole==
 ==quindi se un attaccante dovesse accedere al Coldcard, mi ruba l'account==
