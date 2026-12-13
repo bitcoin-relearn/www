@@ -1,0 +1,26 @@
+{
+	"nodes":[
+		{"id":"6accf18022b64a37","type":"text","text":"BITCOIN","x":-125,"y":-580,"width":250,"height":60,"color":"4"},
+		{"id":"6d86a904a02fe7bc","type":"text","text":"Detenzione","x":-280,"y":-260,"width":250,"height":60},
+		{"id":"b90c003e9cc00953","type":"text","text":"Hardware wallet","x":-280,"y":-20,"width":250,"height":60},
+		{"id":"0ee2e125227bfce2","type":"text","text":"bitcoin: moneta","x":-280,"y":-380,"width":250,"height":60},
+		{"id":"021266b21754ca76","type":"text","text":"Bitcoin: architettura","x":20,"y":-380,"width":250,"height":60},
+		{"id":"12c9129bddec1cf0","type":"text","text":"Creazione del PIN","x":-280,"y":100,"width":250,"height":60,"color":"2"},
+		{"id":"0f141d61a23fbb50","type":"text","text":"Creazione delle 24 parole (e delle chiavi)","x":-280,"y":340,"width":250,"height":60,"color":"2"},
+		{"id":"cc184908af355ca6","type":"text","text":"Creazione del Trick PIN","x":-530,"y":220,"width":250,"height":60,"color":"2"},
+		{"id":"9ceec5c57ce69b5d","type":"text","text":"Negazione plausibile","x":-530,"y":460,"width":250,"height":60},
+		{"id":"afc0c548381a7ba5","type":"text","text":"possedere una coppia di chiavi","x":-530,"y":-140,"width":250,"height":60}
+	],
+	"edges":[
+		{"id":"3640b8ed2f887f33","fromNode":"0ee2e125227bfce2","fromSide":"bottom","toNode":"6d86a904a02fe7bc","toSide":"top"},
+		{"id":"6f7a563d46b12be6","fromNode":"afc0c548381a7ba5","fromSide":"bottom","toNode":"b90c003e9cc00953","toSide":"left","label":"come si\ngestiscono?"},
+		{"id":"8d2ce4e6b3e01233","fromNode":"6d86a904a02fe7bc","fromSide":"left","toNode":"afc0c548381a7ba5","toSide":"top","label":"cosa\nsignifica?"},
+		{"id":"fe73ce2aa57f3650","fromNode":"6accf18022b64a37","fromSide":"bottom","toNode":"0ee2e125227bfce2","toSide":"top"},
+		{"id":"3d57f6cc5b26669c","fromNode":"6accf18022b64a37","fromSide":"bottom","toNode":"021266b21754ca76","toSide":"top"},
+		{"id":"5613331dd605bfa5","fromNode":"b90c003e9cc00953","fromSide":"bottom","toNode":"12c9129bddec1cf0","toSide":"top"},
+		{"id":"280440ab98061878","fromNode":"12c9129bddec1cf0","fromSide":"left","toNode":"cc184908af355ca6","toSide":"top","label":"difesa"},
+		{"id":"48b312f1ea405b82","fromNode":"12c9129bddec1cf0","fromSide":"bottom","toNode":"0f141d61a23fbb50","toSide":"top","color":"3","label":"ENTROPIA"},
+		{"id":"9f107dc44ef396aa","fromNode":"0f141d61a23fbb50","fromSide":"left","toNode":"9ceec5c57ce69b5d","toSide":"top","label":"difesa"},
+		{"id":"bb21f14a55e90846","fromNode":"6d86a904a02fe7bc","fromSide":"bottom","toNode":"b90c003e9cc00953","toSide":"top"}
+	]
+}

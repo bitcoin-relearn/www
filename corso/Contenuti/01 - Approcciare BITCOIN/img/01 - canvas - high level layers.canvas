@@ -1,0 +1,15 @@
+{
+	"nodes":[
+		{"id":"4fd70bc250b1b930","type":"text","text":"CHIAVI","x":-120,"y":-60,"width":250,"height":50,"color":"2"},
+		{"id":"4483bb7e6e10ca91","type":"text","text":"INFRASTRUTTURA","x":-120,"y":0,"width":250,"height":50,"color":"1"},
+		{"id":"76b88fd1cb2a60bf","type":"text","text":"WALLET","x":-120,"y":-120,"width":250,"height":50,"color":"3"},
+		{"id":"10a19fb3247007aa","x":-120,"y":-180,"width":250,"height":50,"color":"4","type":"text","text":"PERSONA"},
+		{"id":"f8c6c725cbb085d1","x":-120,"y":60,"width":250,"height":60,"color":"6","type":"text","text":"BITCOIN"}
+	],
+	"edges":[
+		{"id":"c47fcc428ba776da","fromNode":"10a19fb3247007aa","fromSide":"bottom","toNode":"76b88fd1cb2a60bf","toSide":"top"},
+		{"id":"a32c4b2093bb93e5","fromNode":"76b88fd1cb2a60bf","fromSide":"bottom","toNode":"4fd70bc250b1b930","toSide":"top"},
+		{"id":"6df7682b6599423e","fromNode":"4fd70bc250b1b930","fromSide":"bottom","toNode":"4483bb7e6e10ca91","toSide":"top"},
+		{"id":"9be23b9a9aded2af","fromNode":"4483bb7e6e10ca91","fromSide":"bottom","toNode":"f8c6c725cbb085d1","toSide":"top"}
+	]
+}

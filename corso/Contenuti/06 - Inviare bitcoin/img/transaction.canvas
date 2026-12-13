@@ -1,0 +1,37 @@
+{
+	"nodes":[
+		{"id":"ee0ce8e5a175ad68","type":"text","text":"INPUT\n(sender's address)","x":-500,"y":-380,"width":250,"height":60,"color":"4"},
+		{"id":"40aec1f9b09d7808","type":"text","text":"transaction","x":-140,"y":-380,"width":250,"height":60},
+		{"id":"7a79fba378dbbd4b","type":"text","text":"OUTPUT\n(recipient's address)","x":220,"y":-380,"width":250,"height":60,"color":"2"},
+		{"id":"7d5152b78b255ed8","type":"text","text":"address (recipient)","x":220,"y":-120,"width":250,"height":60,"color":"2"},
+		{"id":"146662f4b8521c99","type":"text","text":"change (returns to sender)","x":220,"y":-40,"width":250,"height":60,"color":"2"},
+		{"id":"4ed76bf9857f3cf1","type":"text","text":"fee (payed by sender)","x":220,"y":40,"width":250,"height":60,"color":"2"},
+		{"id":"0532b154463997ad","type":"text","text":"address (sender)","x":-500,"y":-120,"width":250,"height":60,"color":"4"},
+		{"id":"bd7a83b3f3f3053a","type":"text","text":"transaction","x":-140,"y":-120,"width":250,"height":60},
+		{"id":"c07be22d65352805","type":"text","text":"address 1 (sender)","x":-500,"y":320,"width":250,"height":60,"color":"4"},
+		{"id":"320a4a9bae0fb6e7","type":"text","text":"transaction","x":-140,"y":320,"width":250,"height":60},
+		{"id":"39bf4a04abe24693","type":"text","text":"address 2 (sender)","x":-500,"y":400,"width":250,"height":60,"color":"4"},
+		{"id":"92728acf44ecca67","type":"text","text":"address N (sender)","x":-500,"y":480,"width":250,"height":60,"color":"4"},
+		{"id":"f44a7c4abca64ccc","type":"text","text":"address 1 (recipient)","x":220,"y":320,"width":250,"height":60,"color":"2"},
+		{"id":"b70aed0f234d539a","type":"text","text":"fee (payed by sender)","x":220,"y":640,"width":250,"height":60,"color":"2"},
+		{"id":"d5a2a8f9d65c9cd6","type":"text","text":"change (returns to sender)","x":220,"y":560,"width":250,"height":60,"color":"2"},
+		{"id":"154f542f2e9e3cc5","type":"text","text":"address 2 (recipient)","x":220,"y":400,"width":250,"height":60,"color":"2"},
+		{"id":"71b3e0cd87a11972","type":"text","text":"address N (recipient)","x":220,"y":480,"width":250,"height":60,"color":"2"}
+	],
+	"edges":[
+		{"id":"5eaeddf89240f725","fromNode":"ee0ce8e5a175ad68","fromSide":"right","toNode":"40aec1f9b09d7808","toSide":"left"},
+		{"id":"5169f7fe3d6f44d2","fromNode":"40aec1f9b09d7808","fromSide":"right","toNode":"7a79fba378dbbd4b","toSide":"left"},
+		{"id":"eba19d257ca23430","fromNode":"bd7a83b3f3f3053a","fromSide":"right","toNode":"7d5152b78b255ed8","toSide":"left"},
+		{"id":"b21aec7975689718","fromNode":"0532b154463997ad","fromSide":"right","toNode":"bd7a83b3f3f3053a","toSide":"left"},
+		{"id":"35f20066caa62b41","fromNode":"bd7a83b3f3f3053a","fromSide":"right","toNode":"4ed76bf9857f3cf1","toSide":"left"},
+		{"id":"a44478df82e6cf00","fromNode":"bd7a83b3f3f3053a","fromSide":"right","toNode":"146662f4b8521c99","toSide":"left"},
+		{"id":"70a4c7904b2c1712","fromNode":"c07be22d65352805","fromSide":"right","toNode":"320a4a9bae0fb6e7","toSide":"left"},
+		{"id":"b94270708ba695b5","fromNode":"39bf4a04abe24693","fromSide":"right","toNode":"320a4a9bae0fb6e7","toSide":"left"},
+		{"id":"fed347747f7031d1","fromNode":"92728acf44ecca67","fromSide":"right","toNode":"320a4a9bae0fb6e7","toSide":"left"},
+		{"id":"a36c718b5bf81b0e","fromNode":"320a4a9bae0fb6e7","fromSide":"right","toNode":"f44a7c4abca64ccc","toSide":"left"},
+		{"id":"7c924d33b89ab842","fromNode":"320a4a9bae0fb6e7","fromSide":"right","toNode":"154f542f2e9e3cc5","toSide":"left"},
+		{"id":"eac1f31a1ca24200","fromNode":"320a4a9bae0fb6e7","fromSide":"right","toNode":"71b3e0cd87a11972","toSide":"left"},
+		{"id":"1e0f01bd7625bd32","fromNode":"320a4a9bae0fb6e7","fromSide":"right","toNode":"d5a2a8f9d65c9cd6","toSide":"left"},
+		{"id":"c18939c0d68a3acf","fromNode":"320a4a9bae0fb6e7","fromSide":"right","toNode":"b70aed0f234d539a","toSide":"left"}
+	]
+}
