@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it" class="h-100" data-bs-theme="dark">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Home">
+        <meta name="author" content="trama81">
+        <link href="./css/bootstrap.min.css" rel="stylesheet">
+        <link href="./css/styles.css" rel="stylesheet">
+
+        <title>Bitcoin Relearn</title>
+
+        <script defer src="https://cloud.umami.is/script.js" data-website-id="ac17d01d-64df-4308-844a-647b605375c1"></script>
+    </head>
+
+    <body class="w-100 h-100 p-2 text-center text-bg-dark">
+
+        <!-- header -->
+        <header class="mb-auto">
+            <nav class="navbar">
+                <a href="index.html">
+                    <img src="./img/logo-header.svg" alt="Bitcoin Relearn logo">
+                </a>
+                <div class="ms-auto">
+                    <a href="about.html">About</a>
+                    <a href="https://github.com/trama81/bitcoin">Github</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- main -->
+        <main>
+            <!-- logo -->
+            <div>
+                <img src="./img/logo-off.svg" alt="Bitcoin Relearn logo" class="logo" id="logo">
+            </div>
+
+            <!-- text -->
+            <h1 style="margin-bottom: 20px;">Bitcoin Relearn</h1>
+            <p class="lead hidden" id="esplora">
+                <a href="https://trama81.github.io/bitcoin/index.html">Esplora</a>
+                <br />- preview -</p>
+            <p class="lead hidden" id="collabora">
+                <a href="#">Collabora</a>
+                <br />- coming soon -</p>
+        </main>
+
+        <!-- footer -->
+        <footer class="mt-auto">
+            <p>&copy; 2024 Bitcoin Relearn</p>
+        </footer>
+
+        <script>
+            // Funzione per mostrare il messaggio quando il logo viene cliccato
+            document.getElementById('logo').addEventListener('click', function() {
+                document.getElementById('esplora').classList.toggle('hidden');
+                document.getElementById('collabora').classList.toggle('hidden');
+
+                // Cambia l'immagine del logo
+                if (this.src.includes('logo-off.svg')) {
+                    this.src = './img/logo-on.svg'; // Cambia a logo-on
+                } else {
+                    this.src = './img/logo-off.svg'; // Torna a logo-off
+                }
+            });
+        </script>
+    </body>
+</html>
+
