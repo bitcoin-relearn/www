@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it" class="h-100" data-bs-theme="dark">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Bitcoin Relearn">
+        <meta name="author" content="trama81">
+        <link href="{{ "landing/css/bootstrap.min.css" | relURL }}" rel="stylesheet">
+        <link href="{{ "landing/css/styles.css" | relURL }}" rel="stylesheet">
+        <title>{{ site.Title }}</title>
+        <script defer src="https://cloud.umami.is/script.js" data-website-id="ac17d01d-64df-4308-844a-647b605375c1"></script>
+    </head>
+
+    <body class="w-100 h-100 p-2 text-center text-bg-dark">
+        <header class="mb-auto">
+            <nav class="navbar">
+                <a href="{{ "/" | relURL }}">
+                    <img src="{{ "landing/img/logo-header.svg" | relURL }}" alt="Bitcoin Relearn logo">
+                </a>
+                <div class="ms-auto">
+                    <a href="{{ "landing/about.html" | relURL }}">About</a>
+                    <a href="https://github.com/bitcoin-relearn/www">Github</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div>
+                <img src="{{ "landing/img/logo-off.svg" | relURL }}" alt="Bitcoin Relearn logo" class="logo" id="logo">
+            </div>
+            <h1 style="margin-bottom: 20px;">Bitcoin Relearn</h1>
+            <p class="lead hidden" id="esplora">
+                <a href="{{ with site.GetPage "/0_benvenuto" }}{{ .RelPermalink }}{{ end }}">Esplora</a>
+                <br />- preview -</p>
+            <p class="lead hidden" id="collabora">
+                <a href="#">Collabora</a>
+                <br />- coming soon -</p>
+        </main>
+
+        <footer class="mt-auto">
+            <p>&copy; 2024 Bitcoin Relearn</p>
+        </footer>
+
+        <script>
+            const logoOff = "{{ "landing/img/logo-off.svg" | relURL }}";
+            const logoOn = "{{ "landing/img/logo-on.svg" | relURL }}";
+            document.getElementById('logo').addEventListener('click', function() {
+                document.getElementById('esplora').classList.toggle('hidden');
+                document.getElementById('collabora').classList.toggle('hidden');
+                this.src = this.src.includes('logo-off.svg') ? logoOn : logoOff;
+            });
+        </script>
+    </body>
+</html>

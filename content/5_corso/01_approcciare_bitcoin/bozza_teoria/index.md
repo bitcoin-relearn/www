@@ -125,7 +125,6 @@ Specifichiamo anche che, dopo la creazione del PIN, ne sarà possibile anche la 
 > !Creazione del PIN (Tabs Q+MK4)
 
 > [!TRY]+ Pratica: Modifica del PIN
-> > [!note] Vedi anche
 > [Modifica del PIN (Coldcard Q)](pratica/02_modifica_del_pin_coldcard_q.md)
 
 ##### Creazione delle chiavi principali
@@ -142,13 +141,11 @@ Non in ultimo, con la creazione delle chiavi si aprirà una nuova superficie di 
 Entriamo nel merito. La generazione delle chiavi ha inizio con la voce "New Seed Words" sul Coldcard, ma prima di procedere ulteriormente è importante comprendere il concetto di *entropia*.
 
 > [!TIP]+ Approfondimento: Entropia
-> > [!note] Vedi anche
 > [Entropia](approfondimenti/01_entropia.md)
 
 Ora andiamo sul ColdCard.
 
 > [!TRY]+ Pratica: Modifica del PIN
-> > [!note] Vedi anche
 > [Modifica del PIN (Coldcard Q)](pratica/02_modifica_del_pin_coldcard_q.md)
 
 Le 24 parole annotate hanno generato, mediante vari passaggi matematici, una chiave privata principale ed una chiave pubblica principale, che servono entrambe per gestire tutti i bitcoin associati a quelle chiavi.
@@ -191,7 +188,6 @@ Se l'impostazione della passphrase la vedremo più avanti, l'impostazione del tr
 Prendiamo il Coldcard e vediamo come impostarlo e come usarlo.
 
 > [!TRY]+ Pratica: Uso del Trick PIN
-> > [!note] Vedi anche
 > [Uso del Trick PIN (Coldcard Q)](pratica/04_uso_del_trick_pin_coldcard_q.md)
 
 Prima di riepilogare i concetti visti fino ad ora, mi rimane il dubbio che non sia chiara la relazione che intercorre tra le 24 parole e la coppia di chiavi principali. Un po' perchè non abbiamo ancora capito come sono fatte e a cosa servono le chiavi e un po' perchè fino ad ora abbiamo sempre accennato ma dato per scontato tale relazione.
@@ -199,7 +195,6 @@ Prima di riepilogare i concetti visti fino ad ora, mi rimane il dubbio che non s
 Se in questo momento non si avesse voglia di approfondire, ci basti sapere che esiste una relazione di 1:1 tra le 24 parole e le chiavi principali. In altri termini, le 24 parole sono una rappresentazione mnemonica (per noi umani) delle chiavi principali, che invece sono costituite da stringhe alfanumeriche impossibili da ricordare e difficili da annotare senza commettere errori.
 
 > [!TIP]+ Approfondimento: Relazione tra le chiavi e le 24 parole
-> > [!note] Vedi anche
 > [Relazione tra le chiavi e le 24 parole](approfondimenti/02_relazione_tra_le_chiavi_e_le_24_parole.md)
 
 
@@ -229,7 +224,6 @@ Se in questo momento non si avesse voglia di approfondire, ci basti sapere che e
 
 
 > [!TIP]+ Approfondimento: Cassetta degli attrezzi
-> > [!note] Vedi anche
 > [Cassetta degli attrezzi](approfondimenti/03_cassetta_degli_attrezzi.md)
 
 

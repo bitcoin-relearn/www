@@ -132,10 +132,8 @@ Il protocollo Bitcoin, implementa la funzione denominata **Derivation Path**, ch
 
 Questo è reso possibile dalla matematica su cui bitcoin si fonda. Noi non vogliamo addentrarci nelle complessità matematiche, ma possiamo spiegare il concetto in modo semplice. A partire dalle chiavi principali, possiamo generare una coppia di chiavi figlie per ogni account, che a loro volta genereranno un differente set di indirizzi. In questo modo, possiamo compartimentare gli indirizzi bitcoin in account distinti, ma sempre ricostruibili a partire dalla stessa coppia di chiavi principali e quindi dalla stessa seed phrase.
 
-==a questo punto, nell'approfondimento, mi serve ripartire dal path con cui ho collegato il wallet a sparrow==
-
-==devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.==
-
+<!-- TODO: a questo punto, nell'approfondimento, mi serve ripartire dal path con cui ho collegato il wallet a sparrow -->
+<!-- TODO: devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica. -->
 > [!TIP]+ Approfondimento: Gestione avanzata delle chiavi
 > [Gestione avanzata delle chiavi](approfondimenti/01_gestione_avanzata_delle_chiavi.md)
 
@@ -151,12 +149,9 @@ I seed derivati dal principale sono identificati, da colui che li genera, median
 
 Questo sgravio di responsabilità, personalmente trovo che sia particolarmente indicato per distribuire dei wallet a minori o a famigliari alle prime armi.
 
-==metto il link al BIP-85==
-
-==a questo punto, nell'approfondimento, mi serve ripartire dal path con cui ho collegato il wallet a sparrow==
-
-==devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica.==
-
+<!-- TODO: metto il link al BIP-85 -->
+<!-- TODO: a questo punto, nell'approfondimento, mi serve ripartire dal path con cui ho collegato il wallet a sparrow -->
+<!-- TODO: devo far vedere anche l'applicabilità pratica su Sparrow, oltre che la spiegazione teorica. -->
 > [!TIP]+ Approfondimento: Gestione avanzata dei seed
 > [Gestione avanzata dei seed](approfondimenti/02_gestione_avanzata_dei_seed.md)
 

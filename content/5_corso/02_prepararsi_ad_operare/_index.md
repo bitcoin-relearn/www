@@ -20,8 +20,7 @@ Pensate a un Account come a una **cassetta di sicurezza virtuale**, con una sol
 Ora che abbiamo chiarito cos’è un Account, non possiamo più rimandare l’approfondimento sulle **chiavi principali**. Sono loro la **colonna portante** che rende possibile lo scambio di bitcoin.
 
 > [!TIP]+ Approfondimento: Chiave privata e chiave pubblica
-> > [!note] Vedi anche
-> [Approfondimento - Chiave privata e chiave pubblica](approfondimenti/04_approfondimento_chiave_privata_e_chiave_pubblica.md)
+> [Approfondimento - Chiave privata e chiave pubblica](approfondimenti/04_approfondimento_chiave_privata_e_chiave_pubblica/index.md)
 
 Con questa maggiore comprensione, siamo pronti a vedere come queste chiavi vengono utilizzate per gestire le **transazioni**.
 

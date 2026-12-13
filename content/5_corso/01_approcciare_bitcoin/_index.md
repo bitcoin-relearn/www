@@ -182,12 +182,12 @@ Questo punto lo vedremo più avanti, perché le contromisure (Trick PIN) si atti
 - Chi conosce il PIN è anche in grado di vedere a display le 24 parole e le potrebbe re-importare in un altro wallet, prendendo il controllo di tutti i bitcoin associati a quell'account.
 
 > [!TRY]+ Pratica: Creazione del PIN
-> - [Procedura per il Coldcard Q](pratica/01_creazione_del_pin_coldcard_q.md)
-> - [Procedura per il Colcard MK4](pratica/01_creazione_del_pin_coldcard_mk4.md)
+> - [Procedura per il Coldcard Q](pratica/01_creazione_del_pin_coldcard_q/index.md)
+> - [Procedura per il Colcard MK4](pratica/01_creazione_del_pin_coldcard_mk4/index.md)
 
 > [!TRY]+ Pratica: Modifica del PIN
-> - [Procedura per il Coldcard Q](pratica/02_modifica_del_pin_coldcard_q.md)
-> - [Procedura per il Colcard MK4](pratica/02_modifica_del_pin_coldcard_mk4.md)
+> - [Procedura per il Coldcard Q](pratica/02_modifica_del_pin_coldcard_q/index.md)
+> - [Procedura per il Colcard MK4](pratica/02_modifica_del_pin_coldcard_mk4/index.md)
 
 #### Creazione delle chiavi principali
 
@@ -225,14 +225,13 @@ Queste due chiavi saranno la base per gestire i nostri bitcoin.
 **Prossimo passo:** comprendere l'**entropia**, il cuore della sicurezza delle nostre chiavi.
 
 > [!TIP]+ Approfondimento: Entropia
-> > [!note] Vedi anche
 > [Entropia](approfondimenti/01_entropia.md)
 
 **Vediamo subito come creare le chiavi principali sul Coldcard.**
 
 > [!TRY]+ Pratica: Generazione delle chiavi principali
-> - [Procedura per il Coldcard Q](pratica/03_generazione_delle_chiavi_principali_coldcard_q.md)
-> - [Procedura per il Coldcard MK4](pratica/03_generazione_delle_chiavi_principali_coldcard_mk4.md)
+> - [Procedura per il Coldcard Q](pratica/03_generazione_delle_chiavi_principali_coldcard_q/index.md)
+> - [Procedura per il Coldcard MK4](pratica/03_generazione_delle_chiavi_principali_coldcard_mk4/index.md)
 
 Le **24 parole** che abbiamo annotato sono fondamentali: da loro, attraverso precisi passaggi matematici, si generano **la chiave privata principale** e **la chiave pubblica principale**, che servono per gestire **tutti** i bitcoin associati a queste chiavi.
 
@@ -304,7 +303,7 @@ Esistono anche metodi più elaborati per proteggere le 24 parole, ma già l’us
 Ora passiamo alla pratica: **impostiamo subito il Trick PIN sul nostro Coldcard!**
 
 > [!TRY]+ Pratica: Uso del Trick PIN
-> - [Procedura per il Coldcard Q](pratica/04_uso_del_trick_pin_coldcard_q.md)
+> - [Procedura per il Coldcard Q](pratica/04_uso_del_trick_pin_coldcard_q/index.md)
 > - MK4
 
 Prima di fare un riepilogo dei concetti visti finora, voglio chiarire un dubbio che potrebbe esservi rimasto: qual è la relazione tra le 24 parole e la coppia di chiavi principali? Forse non è ancora del tutto chiaro, sia perché non abbiamo ancora approfondito come sono fatte e a cosa servono le chiavi, sia perché finora abbiamo solo accennato a questa relazione, dandola un po’ per scontata.
@@ -312,13 +311,11 @@ Prima di fare un riepilogo dei concetti visti finora, voglio chiarire un dubbio 
 Se al momento non avete voglia di entrare troppo nei dettagli, vi basta sapere che esiste una relazione **uno a uno** tra le 24 parole e le chiavi principali. In pratica, le 24 parole sono una rappresentazione **mnemonica** (pensata per noi umani) delle chiavi principali, che invece sono composte da stringhe alfanumeriche impossibili da memorizzare e difficili da trascrivere senza errori.
 
 > [!TIP]+ Approfondimento: Relazione tra le chiavi e le 24 parole
-> > [!note] Vedi anche
 > [Relazione tra le chiavi e le 24 parole](approfondimenti/02_relazione_tra_le_chiavi_e_le_24_parole.md)
 
 ### Difendere il Coldcard
 
-==faccio vedere che posso mostrare a display le 24 parole==
-==quindi se un attaccante dovesse accedere al Coldcard, mi ruba l'account==
-
-==faccio vedere che in ultima ratio posso distruggere le parole seme==
-==e le posso re-importare al bisogno==
+<!-- TODO: faccio vedere che posso mostrare a display le 24 parole -->
+<!-- TODO: quindi se un attaccante dovesse accedere al Coldcard, mi ruba l'account -->
+<!-- TODO: faccio vedere che in ultima ratio posso distruggere le parole seme -->
+<!-- TODO: e le posso re-importare al bisogno -->

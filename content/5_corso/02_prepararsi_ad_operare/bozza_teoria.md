@@ -18,8 +18,7 @@ Un Account è un po' come se rappresentasse una cassetta di sicurezza virtuale, 
 A questo punto non possiamo più rimandare l'approfondimento delle chiavi principali, che saranno la colonna portante che permette lo scambio di bitcoin.
 
 > [!TIP]+ Approfondimento: Chiave privata e chiave pubblica
-> > [!note] Vedi anche
-> [Approfondimento - Chiave privata e chiave pubblica](approfondimenti/04_approfondimento_chiave_privata_e_chiave_pubblica.md)
+> [Approfondimento - Chiave privata e chiave pubblica](approfondimenti/04_approfondimento_chiave_privata_e_chiave_pubblica/index.md)
 
 Ora che abbiamo una maggior comprensione relativa alle chiavi principali, vediamo come queste vengono utilizzate per gestire le transazioni.
 
@@ -46,7 +45,6 @@ Per prepararsi ad operare, l'installazione di Sparrow Wallet è sicuramente la p
 La soluzione Standalone è preferibile per il fatto che può anche essere copiata su una chiavetta USB ed eseguita direttamente da lì, oltre che spostata semplicemente muovendo la cartella contenente Sparrow Wallet nella posizione che si preferisce, per poi continuare ad eseguire Sparrow Wallet dalla nuova posizione e senza alcun problema.
 
 > [!TRY]+ Pratica: Installazione di Sparrow Wallet
-> > [!note] Vedi anche
 > [Installazione di Sparrow Wallet](pratica/01_installazione_di_sparrow_wallet.md)
 
 ## Sparrow Wallet: collegamento al Coldcard
@@ -59,7 +57,6 @@ Faccio notara ancora che da una differente chiave pubblica principale si generer
 Ora abbiamo capito di dover esportare la chiave pubblica principale dal Coldcard e importarla su Sparrow Wallet, quindi possiamo passare alla pratica.
 
 > [!TRY]+ Pratica: Collegamento del Coldcard a Sparrow Wallet
-> > [!note] Vedi anche
 > [Collegamento del Coldcard a Sparrow Wallet](pratica/02_collegamento_del_coldcard_a_sparrow_wallet.md)
 
 Si noti che è anche possibile collegare a Sparrow un qualunque altro Wallet, a patto di conoscere il PIN (per sbloccarlo) e la procedura per il collegamento (solitamente presente sul sito di Sparrow Wallet e sul sito del produttore di quel Wallet).

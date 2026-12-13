@@ -1,6 +1,7 @@
 baseURL = '/'
 relativeURLs = false
-languageCode = 'en-us'
+languageCode = 'it'
+defaultContentLanguage = 'it'
 title = 'Bitcoin Relearn'
 theme = 'hugo-theme-relearn'
 

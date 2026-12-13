@@ -24,8 +24,7 @@ La firma digitale è interamente basata sulla crittografia, che la rende sicura,
 
 Ora che abbiamo fissato i concetti di base, vediamo la rappresentazione schematica di una transazione:
 
-==immagine input - output==
-
+<!-- TODO: immagine input - output -->
 Notiamo dall'immagine che una transazione è composta da un INPUT e un OUTPUT. L'INPUT è sotto il controllo del mittente che vuole inviare denaro, mentre l'OUTPUT è sotto il controllo del destinatario dei fondi stessi.
 Il mittente, utilizzerà la sua chiave privata per sbloccare i suoi fondi e per trasferirli al destinatario. Grazie alla chiave privata verrà calcolata una firma digitale, che assicura la validità, la sicurezza e l'immutabilità di tale transazione. Il valore che si desidera scambiare, una volta sbloccato dal mittente, passa sotto al controllo del destinatario, che solo tramite la sua chiave privata sarà in grado di sbloccarlo a sua volta. Il saldo trasferito è passato da un indirizzo ad un altro, quest'ultimo controllato dal destinatario e non più dal mittente.
 Il tutto avviene senza un intermediario, ma con la scrittura di questa transazione in un registro pubblico distribuito su tutta le rete Bitcoin (che vedremo nella seconda parte del corso come si compone).
@@ -33,8 +32,7 @@ Il tutto avviene senza un intermediario, ma con la scrittura di questa transazio
 
 Ora entriamo un po' più nel concreto:
 
-==immagine indirizzo - indirizzo+resto+fee==
-
+<!-- TODO: immagine indirizzo - indirizzo+resto+fee -->
 Come si vede dall'immagine, anche una transazione semplice che prevede un indirizzo di input e un indirizzo di output, in realtà produce 3 output:
 - il primo è l'indirizzo del destinatario, ovvero colui che riceverà i fondi
 - il secondo sono delle fee, a carico del mittente, che copriranno le spese per transazione
@@ -61,24 +59,17 @@ L'utilizzo consapevole degli UTXO lo vedremo in questo modulo, mentre le implica
 
 Finalmente, ora abbiamo appreso tutti i concetti per poter passare alla pratica di preparare una transazione in uscita con Sparrow Wallet.
 
-==pratica (prima faccio vedere un trasferimento semplice, da 1 addr a 1 addr)==
-
+<!-- TODO: pratica (prima faccio vedere un trasferimento semplice, da 1 addr a 1 addr) -->
 ##### Calcolo delle fees
 
-==questa sezione la metto direttamente dentro alla pratica? Forse si...==
-
+<!-- TODO: questa sezione la metto direttamente dentro alla pratica? Forse si... -->
 ##### Firmare e propagare la transazione
 
-==anche questa va dentro alla pratica==
-
+<!-- TODO: anche questa va dentro alla pratica -->
 ##### Verifica della transazionee
 
-==anche questa va dentro alla pratica==
-
+<!-- TODO: anche questa va dentro alla pratica -->
 ##### Sbloccare la transazione, aumentando le fees
 
-==anche questa va dentro alla pratica==
-
-
-
-==approfondimento+pratica(?): creare transazioni con più input e più output. magari evito la pratica, ma faccio vedere solo come impostare la transazione.==
+<!-- TODO: anche questa va dentro alla pratica -->
+<!-- TODO: approfondimento+pratica(?): creare transazioni con più input e più output. magari evito la pratica, ma faccio vedere solo come impostare la transazione. -->

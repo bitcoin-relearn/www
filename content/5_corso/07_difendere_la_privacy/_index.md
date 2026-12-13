@@ -2,6 +2,7 @@
 archetype = "chapter"
 title = "Difendere la privacy"
 weight = 7
+draft = true
 +++
 
 https://armantheparman.com/zerotrust/
