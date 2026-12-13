@@ -508,3 +508,6 @@ customOpenapiURL = "" # "https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"
 openapi.errorlevel = "error"
 
 
+
+[markup.goldmark.extensions.extras.mark]
+enable = true
