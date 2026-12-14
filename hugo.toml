@@ -508,5 +508,9 @@ openapi.errorlevel = "error"
 
 
 
+[markup.goldmark.renderer]
+# permette tag HTML come <kbd> nel Markdown
+unsafe = true
+
 [markup.goldmark.extensions.extras.mark]
 enable = true
