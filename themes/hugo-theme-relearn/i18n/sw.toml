@@ -1,6 +1,9 @@
 [Reading-direction]
 other = "ltr"
 
+[Versioning-warning]
+other = 'Ukurasa huu unaonyesha toleo {{.pageVersion.title}}. Toleo la sasa linaweza kupatikana <a href="{{.latestUrl}}">hapa</a>.'
+
 [Search]
 other = "Tafuta"
 
@@ -16,8 +19,23 @@ other = "Hakuna matokeo yaliyopatikana kwa \"{0}\""
 [N-results-found]
 other = "Matokeo {1} yamepatikana kwa \"{0}\""
 
+[Did-you-mean]
+other = "Je, ulimaanisha \"{0}\"?"
+
 [Clear-History]
 other = "Futa Historia"
+
+[History-cleared]
+other = "Historia imefutwa"
+
+[Notifications]
+other = "Arifa"
+
+[Enlarge-graph]
+other = "Kuza grafu"
+
+[Close-graph]
+other = "Funga grafu iliyokuzwa"
 
 [Reset-view]
 other = "Weka upya mwonekano"
@@ -37,8 +55,17 @@ other = "Lo! Inaonekana ukurasa huu haupo ¯\\_(ツ)_/¯."
 [Go-to-homepage]
 other = "Nenda kwenye ukurasa wa kwanza"
 
+[home-button]
+other = "Home"
+
 [Edit-this-page]
-other = "Hariri"
+other = "Hariri ukurasa"
+
+[Show-Markdown]
+other = "Onyesha Alama"
+
+[Show-source]
+other = "Onyesha msimbo wa chanzo"
 
 [Print-this-chapter]
 other = "Chapisha sura nzima"
@@ -46,11 +73,14 @@ other = "Chapisha sura nzima"
 [More-action]
 other = "Zaidi"
 
-[Shortcuts-Title]
-other = "Zaidi"
+[Previous-page]
+other = "Ukurasa uliopita"
 
-[Expand-title]
-other = "Nipanue..."
+[Next-page]
+other = "Ukurasa unaofuata"
+
+[shortcuts-menuTitle]
+other = "Zaidi"
 
 [Navigation-toggle]
 other = "Menyu"
@@ -86,16 +116,16 @@ other = "Kidokezo"
 other = "Onyo"
 
 [Copy-to-clipboard]
-other = "Nakili kwenye ubao wa kunakili"
+other = "Nakili maandishi kwenye ubao wa kunakili"
 
 [Copied-to-clipboard]
-other = "Imenakiliwa kwenye ubao wa kunakili!"
+other = "Maandishi yamenakiliwa kwenye ubao wa kunakili!"
 
 [Copy-link-to-clipboard]
 other = "Nakili kiungo kwenye ubao wa kunakili"
 
 [Link-copied-to-clipboard]
-other = "Imenakili kiungo kwenye ubao wa kunakili!"
+other = "Kiungo kimenakiliwa kwenye ubao wa kunakili!"
 
 [Chapter]
 other = "Sura ya {{.}}"
@@ -123,3 +153,75 @@ other = "Kategoria"
 
 [category]
 other = "Kategoria"
+
+[Details]
+other = "Maelezo"
+
+[Version]
+other = "Toleo"
+
+[Browser-unsupported-feature]
+other = "Kivinjari hiki hakitumii kipengele hiki"
+
+[Pages-group-fallback]
+other = "Nyingine"
+
+[Skip-to-content]
+other = "Ruka hadi maudhui makuu"
+
+[Breadcrumbs]
+other = "Njia ya urambazaji"
+
+[Search-page]
+other = "Fungua ukurasa wa utafutaji"
+
+[Close-image]
+other = "Funga picha iliyokuzwa"
+
+[Expand-all]
+other = "Panua zote"
+
+[Collapse-all]
+other = "Kunja zote"
+
+[Inserted-text-start]
+other = "Mwanzo wa maandishi yaliyoingizwa"
+
+[Inserted-text-end]
+other = "Mwisho wa maandishi yaliyoingizwa"
+
+[Deleted-text-start]
+other = "Mwanzo wa maandishi yaliyofutwa"
+
+[Deleted-text-end]
+other = "Mwisho wa maandishi yaliyofutwa"
+
+[N-matches-on-page]
+other = "Matokeo {1} ya \"{0}\" kwenye ukurasa huu"
+
+[Sortable-columns]
+other = "Vichwa vya safu wima vyenye vitufe vinaweza kupangwa."
+
+[Sort-key-ascending]
+other = "imepangwa katika nafasi ya {0}, kupanda"
+
+[Sort-key-descending]
+other = "imepangwa katika nafasi ya {0}, kushuka"
+
+[Sorted-by-ascending]
+other = "Imepangwa kwa \"{0}\", kupanda"
+
+[Sorted-by-descending]
+other = "Imepangwa kwa \"{0}\", kushuka"
+
+[Unsorted-by]
+other = "Haijapangwa tena kwa \"{0}\""
+
+[Change-sorting]
+other = "Badilisha mpangilio"
+
+[Reset-sorting]
+other = "Weka upya mpangilio"
+
+[Sorting-reset]
+other = "Mpangilio umewekwa upya!"

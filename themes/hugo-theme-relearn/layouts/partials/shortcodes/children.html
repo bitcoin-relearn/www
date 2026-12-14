@@ -1,67 +1,40 @@
 {{- $page := .page }}
 {{- if and (not $page) .context }}
   {{- $page = .context }}
-  {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'children' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/basics/migration#5180" $page.File.Filename }}
+  {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
+  {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'children' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/5/#5-18-0" $filepath }}
 {{- end }}
-{{- $showhidden := .showhidden | default false }}
-{{- if eq (printf "%T" $showhidden) "string" }}
-  {{- $showhidden = (eq $showhidden "true") }}
-{{- end }}
-{{- $style := .style | default "li" }}
-{{- $depth := .depth | default 1 }}
-{{- $withDescription := .description | default false }}
-{{- if eq (printf "%T" $withDescription) "string" }}
-  {{- $withDescription = (eq $withDescription "true") }}
-{{- end }}
-{{- $sortTerm :=  .sort | lower }}
-{{- $containerstyle :=  .containerstyle | default "ul" }}
-{{- if( and (not (eq $style "li") ) (eq $containerstyle "ul" ) ) }}
-  {{- $containerstyle = "div" }}
-{{- end }}
+{{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
 
-{{- with $page -}}
-{{ (printf "<%s class=\"children children-%s children-sort-%s\">" $containerstyle $style $sortTerm)|safeHTML }}
-  {{- $pages := partial "pageHelper/pagesBy.html" (dict "page" . "by" $sortTerm) }}
-  {{- template "childs" dict "menu" $pages "containerstyle" $containerstyle "style" $style "showhidden" $showhidden "count" 1 "depth" $depth "pages" .Site.Pages "description" $withDescription "sortTerm" $sortTerm "page" . }}
-{{ (printf "</%s>" $containerstyle)|safeHTML }}
-{{- end }}
-
-{{- define "childs" }}
-  {{- $page := .page }}
-  {{- range .menu }}
-    {{- $hidden := and (or (.Params.hidden) (eq .Title "")) (not $.showhidden) }}
-    {{- if not $hidden }}
-      {{- if not .IsHome }}
-        {{- if hasPrefix $.style "h" }}
-          {{- $num := sub ( int (trim $.style "h") ) 1 }}
-          {{- $numn := add $num $.count }}
-{{ (printf "  <h%d>" $numn)|safeHTML }}{{ if .RelPermalink }}<a href="{{ partial "relLangPrettyUglyURL.hugo" (dict "to" .) }}">{{ .Title }}</a>{{ else }}<span>{{ .Title }}</span>{{ end }}{{ (printf "</h%d>" $numn)|safeHTML }}
-        {{- else if eq $.style "li" }}
-{{ (printf "  <%s>" $.style)|safeHTML }}{{ if .RelPermalink }}<a href="{{ partial "relLangPrettyUglyURL.hugo" (dict "to" .) }}">{{ .Title }}</a>{{ else }}<span>{{ .Title }}</span>{{ end }}
-        {{- else }}
-{{ (printf "  <%s>" $.style)|safeHTML }}{{ if .RelPermalink }}<a href="{{ partial "relLangPrettyUglyURL.hugo" (dict "to" .) }}">{{ .Title }}</a>{{ else }}<span>{{ .Title }}</span>{{ end }}{{ (printf "</%s>" $.style)|safeHTML }}
-        {{- end }}
-        {{- if $.description }}
-          {{- with or .Description .Summary -}}
-<p>{{ . }}</p>
-          {{- end }}
-        {{- end }}
-      {{- end }}
-      {{- if lt $.count $.depth }}
-        {{- if eq $.style "li" }}
-{{- (printf "<%s>" $.containerstyle)|safeHTML }}
-        {{- end }}
-        {{- $pages := partial "pageHelper/pagesBy.html" (dict "page" . "by" $.sortTerm) }}
-        {{- template "childs" dict "menu" $pages "containerstyle" $.containerstyle "style" $.style "showhidden" $.showhidden "count" (add $.count 1) "depth" $.depth "pages" $.pages "description" $.description "sortTerm" $.sortTerm "page" $page }}
-        {{- if eq $.style "li" }}
-{{- (printf "</%s>" $.containerstyle)|safeHTML }}
-        {{- end }}
-      {{- end }}
-      {{- if not .IsHome }}
-        {{- if eq $.style "li" }}
-{{- (printf "</%s>" $.style)|safeHTML -}}
-        {{- end }}
-      {{- end }}
-    {{- end }}
+{{- $defaultType := "tree" }}
+{{- if or .containerstyle .style }}
+  {{- if or (eq .containerstyle "ul") (eq .style "li") }}
+    {{- $defaultType = "tree" }}
+  {{- else if hasPrefix .style "h" }}
+    {{- $defaultType = "list" }}
+  {{- else }}
+    {{- $defaultType = "flat" }}
   {{- end }}
+  {{- warnf "%q: DEPRECATED parameter 'containerstyle' or 'style' for shortcode 'children' found, use 'type=%s' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-1-0" $filepath $defaultType }}
 {{- end }}
+
+{{- /* the shortcode is a translation layer over the `pages` shortcode */}}
+{{- $type := .type | default $defaultType }}
+{{- $sort := .sort }}
+{{- if in (slice "taxonomy" "term") $page.Kind }}
+  {{- $type = .type | default $page.Params.children.type | default "group" }}
+  {{- $sort = .sort | default $page.Params.children.sort }}
+{{- end }}
+{{- $params := partial "_relearn/pagesLegacy.gotmpl" (dict "page" $page "params" (merge . (dict "type" $type))) }}
+
+{{- $equivalent := "" }}
+{{- range $name, $value := $params }}
+  {{- $equivalent = printf "%s %s=%q" $equivalent $name (printf "%v" $value) }}
+{{- end }}
+{{- warnf "%q: DEPRECATED shortcode 'children' found, use '{{%% pages%s %%}}' instead; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/children#migration" $filepath $equivalent }}
+
+{{- /* keeps the classes of the `children` shortcode, so existing styles still apply */}}
+{{- partial "shortcodes/pages.html" (merge $params (dict
+  "page"  $page
+  "class" (printf "children children-type-%s children-sort-%s" $type (lower (printf "%v" ($sort | default ""))))
+)) }}

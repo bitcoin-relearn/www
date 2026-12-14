@@ -4,6 +4,8 @@ author = 'Mattia'
 date = 2024-11-12
 weight = 3
 draft = false
+# le demo sono in static/, il controllo link del tema non le vede
+link.errorlevel = 'warning'
 +++
 
 > [!important] Brief:

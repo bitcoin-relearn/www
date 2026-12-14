@@ -1,6 +1,9 @@
 [Reading-direction]
 other = "ltr"
 
+[Versioning-warning]
+other = 'Deze pagina toont versie {{.pageVersion.title}}. De huidige versie is te vinden <a href="{{.latestUrl}}">hier</a>.'
+
 [Search]
 other = "Zoeken"
 
@@ -16,8 +19,23 @@ other = "Geen resultaten gevonden voor \"{0}\""
 [N-results-found]
 other = "{1} resultaten gevonden voor \"{0}\""
 
+[Did-you-mean]
+other = "Bedoelde je \"{0}\"?"
+
 [Clear-History]
 other = "Wis geschiedenis"
+
+[History-cleared]
+other = "Geschiedenis gewist"
+
+[Notifications]
+other = "Meldingen"
+
+[Enlarge-graph]
+other = "Grafiek vergroten"
+
+[Close-graph]
+other = "Vergrote grafiek sluiten"
 
 [Reset-view]
 other = "Weergave opnieuw instellen"
@@ -37,8 +55,17 @@ other = "Blijkbaar bestaat deze pagina niet ¯\\_(ツ)_/¯."
 [Go-to-homepage]
 other = "Naar startpagina"
 
+[home-button]
+other = "Home"
+
 [Edit-this-page]
-other = "Bewerken"
+other = "Pagina bewerken"
+
+[Show-Markdown]
+other = "Afprijzing weergeven"
+
+[Show-source]
+other = "Broncode weergeven"
 
 [Print-this-chapter]
 other = "Het hele hoofdstuk afdrukken"
@@ -46,11 +73,14 @@ other = "Het hele hoofdstuk afdrukken"
 [More-action]
 other = "Snelkoppelingen"
 
-[Shortcuts-Title]
-other = "Snelkoppelingen"
+[Previous-page]
+other = "Vorige pagina"
 
-[Expand-title]
-other = "Lees meer..."
+[Next-page]
+other = "Volgende pagina"
+
+[shortcuts-menuTitle]
+other = "Snelkoppelingen"
 
 [Navigation-toggle]
 other = "Menu"
@@ -80,16 +110,16 @@ other = "Info"
 other = "Notitie"
 
 [tip]
-other = "Fooi"
+other = "Tip"
 
 [warning]
 other = "Waarschuwing"
 
 [Copy-to-clipboard]
-other = "Naar klembord kopiëren"
+other = "Tekst naar klembord kopiëren"
 
 [Copied-to-clipboard]
-other = "Gekopieerd naar klembord!"
+other = "Tekst gekopieerd naar klembord!"
 
 [Copy-link-to-clipboard]
 other = "Link naar klembord kopiëren"
@@ -123,3 +153,75 @@ other = "Categorieën"
 
 [category]
 other = "Categorie"
+
+[Details]
+other = "Details"
+
+[Version]
+other = "Versie"
+
+[Browser-unsupported-feature]
+other = "Deze browser ondersteunt deze functie niet"
+
+[Pages-group-fallback]
+other = "Overig"
+
+[Skip-to-content]
+other = "Ga naar hoofdinhoud"
+
+[Breadcrumbs]
+other = "Kruimelpad"
+
+[Search-page]
+other = "Zoekpagina openen"
+
+[Close-image]
+other = "Vergrote afbeelding sluiten"
+
+[Expand-all]
+other = "Alles uitklappen"
+
+[Collapse-all]
+other = "Alles inklappen"
+
+[Inserted-text-start]
+other = "Begin van ingevoegde tekst"
+
+[Inserted-text-end]
+other = "Einde van ingevoegde tekst"
+
+[Deleted-text-start]
+other = "Begin van verwijderde tekst"
+
+[Deleted-text-end]
+other = "Einde van verwijderde tekst"
+
+[N-matches-on-page]
+other = "{1} overeenkomsten voor \"{0}\" op deze pagina"
+
+[Sortable-columns]
+other = "Kolomkoppen met knoppen zijn sorteerbaar."
+
+[Sort-key-ascending]
+other = "gesorteerd op positie {0}, oplopend"
+
+[Sort-key-descending]
+other = "gesorteerd op positie {0}, aflopend"
+
+[Sorted-by-ascending]
+other = "Gesorteerd op \"{0}\", oplopend"
+
+[Sorted-by-descending]
+other = "Gesorteerd op \"{0}\", aflopend"
+
+[Unsorted-by]
+other = "Niet meer gesorteerd op \"{0}\""
+
+[Change-sorting]
+other = "Sortering wijzigen"
+
+[Reset-sorting]
+other = "Sortering herstellen"
+
+[Sorting-reset]
+other = "Sortering hersteld!"

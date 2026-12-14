@@ -1,6 +1,6 @@
 baseURL = '/'
 relativeURLs = false
-languageCode = 'it'
+locale = 'it'
 defaultContentLanguage = 'it'
 title = 'Bitcoin Relearn'
 theme = 'hugo-theme-relearn'
@@ -66,7 +66,6 @@ themeVariant = [
 	{ identifier = "relearn-auto",  name = "Relearn Light/Dark", auto = [] },
 	{ identifier = "relearn-light"  },
 	{ identifier = "relearn-dark"   },
-	{ identifier = "relearn-bright" },
 	{ identifier = "zen-auto",      name = "Zen Light/Dark", auto = [ "zen-light", "zen-dark" ] },
 	{ identifier = "zen-light"      },
 	{ identifier = "zen-dark"       },
@@ -166,7 +165,6 @@ editURL = ""
 # If the search box is disabled, the search functionality is disabled too.
 # This will also cause the keyboard shortcut to be disabled and the dedicated
 # search page is not linked although it mighty be configured.
-disableSearch = false
 
 # Hide the Home entry.
 # Default: false
@@ -430,7 +428,7 @@ mathJaxInitialize = "{}"
 # you can set `disableMathJax=false` in your frontmatter to force the library to
 # be loaded.
 # This can be overridden in the page's frontmatter.
-disableMathJax = true
+math.disable = true
 
 # URL for external MathJax library.
 # Default: not set
@@ -466,7 +464,7 @@ mermaidInitialize = "{ \"securityLevel\": \"loose\" }"
 # you can set `disableMermaid=false` in your frontmatter to force the library to
 # be loaded.
 # This can be overridden in the page's frontmatter.
-disableMermaid = true
+mermaid.disable = true
 
 # URL for external Mermaid library.
 # Default: not set
@@ -488,7 +486,7 @@ customMermaidURL = "" # "https://unpkg.com/mermaid/dist/mermaid.min.js"
 # you can set `disableOpenapi=false` in your frontmatter to force the library to
 # be loaded.
 # This can be overridden in the page's frontmatter.
-disableOpenapi = true
+openapi.disable = true
 
 # URL for external OpenAPI library.
 # Default: not set

@@ -1,8 +1,735 @@
 # Changelog
 
-## 6.4.0 (2024-09-12)
+## 9.6.0 (2026-12-13)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#640)
+### Enhancements
+
+- [**feature**] search: support Hugo's built-in search [#1454](https://github.com/McShelby/hugo-theme-relearn/issues/1454)
+- [**feature**][**change**] a11y: make link underlines an effect [#1452](https://github.com/McShelby/hugo-theme-relearn/issues/1452)
+- [**feature**] generator: offer the title colors of the box styles [#1439](https://github.com/McShelby/hugo-theme-relearn/issues/1439)
+- [**feature**] badge: show only the title if there is no content [#1437](https://github.com/McShelby/hugo-theme-relearn/issues/1437)
+- [**feature**] badge: link to a page or run an action like a button [#1436](https://github.com/McShelby/hugo-theme-relearn/issues/1436)
+- [**feature**] pages: reach into lists and maps of the front matter in expressions [#1415](https://github.com/McShelby/hugo-theme-relearn/issues/1415)
+- [**feature**] variant: translate the names in the variant switcher [#1414](https://github.com/McShelby/hugo-theme-relearn/issues/1414)
+- [**feature**] variant: add an effect showing callouts light [#1413](https://github.com/McShelby/hugo-theme-relearn/issues/1413)
+- [**feature**] variant: add an effect marking the displayed menu entry [#1412](https://github.com/McShelby/hugo-theme-relearn/issues/1412)
+- [**feature**] menu: let a variant fade the menu under the menu header [#1411](https://github.com/McShelby/hugo-theme-relearn/issues/1411)
+- [**feature**][**change**] menu: show expanders at the end of their entries [#1410](https://github.com/McShelby/hugo-theme-relearn/issues/1410)
+- [**feature**] variant: let a script choose the variant [#1408](https://github.com/McShelby/hugo-theme-relearn/issues/1408)
+- [**feature**] variant: add a winter effect [#1407](https://github.com/McShelby/hugo-theme-relearn/issues/1407)
+- [**feature**][**change**] variant: add Book, Unicorn and Powder variants [#1406](https://github.com/McShelby/hugo-theme-relearn/issues/1406)
+- [**feature**] variant: decorate a variant with effects [#1405](https://github.com/McShelby/hugo-theme-relearn/issues/1405)
+- [**feature**] variant: optionally start every visit with the default variant [#1404](https://github.com/McShelby/hugo-theme-relearn/issues/1404)
+- [**feature**] search: make French in-page search accent-insensitive [#1129](https://github.com/McShelby/hugo-theme-relearn/issues/1129)
+- [**feature**] search: improve utilization of Lunr lib for better results [#890](https://github.com/McShelby/hugo-theme-relearn/issues/890)
+- [**feature**][**change**] search: improve mechanism [#490](https://github.com/McShelby/hugo-theme-relearn/issues/490)
+
+### Fixes
+
+- [**bug**] variant: mirror the gradient of the Unicorn variants in right-to-left languages [#1453](https://github.com/McShelby/hugo-theme-relearn/issues/1453)
+- [**bug**] rss: fill the feed up to the limit with visible pages [#1447](https://github.com/McShelby/hugo-theme-relearn/issues/1447)
+- [**bug**] siteparam: print nothing for a missing nested parameter [#1446](https://github.com/McShelby/hugo-theme-relearn/issues/1446)
+- [**bug**] shortcodes: resolve links and load dependencies of content from nested pages [#1445](https://github.com/McShelby/hugo-theme-relearn/issues/1445)
+- [**bug**] theme: keep the colors of badges and buttons in the sidebar [#1440](https://github.com/McShelby/hugo-theme-relearn/issues/1440)
+- [**bug**] variant: make the titles of default boxes readable on light variants [#1438](https://github.com/McShelby/hugo-theme-relearn/issues/1438)
+- [**bug**] a11y: make the expanders of the menu large enough to tap [#1423](https://github.com/McShelby/hugo-theme-relearn/issues/1423)
+- [**bug**] mermaid: draw a graph once its expander opens [#1421](https://github.com/McShelby/hugo-theme-relearn/issues/1421)
+- [**bug**] generator: keep everything of the base in a custom variant [#1420](https://github.com/McShelby/hugo-theme-relearn/issues/1420)
+- [**bug**] variant: show the logo of a variant only for that variant [#1419](https://github.com/McShelby/hugo-theme-relearn/issues/1419)
+- [**bug**] sidebar: keep the page behind the open flyout out of reach [#1402](https://github.com/McShelby/hugo-theme-relearn/issues/1402)
+- [**bug**] print: look the same on every device and however a page is printed [#1401](https://github.com/McShelby/hugo-theme-relearn/issues/1401)
+- [**bug**] print: put the logo in front of the breadcrumbs and the breadcrumbs at the end of the topbar [#1400](https://github.com/McShelby/hugo-theme-relearn/issues/1400)
+- [**bug**] tabs: show the content of a tab in its colors [#1398](https://github.com/McShelby/hugo-theme-relearn/issues/1398)
+
+### Maintenance
+
+- [**task**] theme: update js-yaml to 5.6.0 [#1455](https://github.com/McShelby/hugo-theme-relearn/issues/1455)
+- [**task**] theme: update js-yaml to 5.5.1 [#1450](https://github.com/McShelby/hugo-theme-relearn/issues/1450)
+- [**task**][**change**] links: move config below link [#1444](https://github.com/McShelby/hugo-theme-relearn/issues/1444)
+- [**task**][**change**] mermaid: move config below mermaid [#1443](https://github.com/McShelby/hugo-theme-relearn/issues/1443)
+- [**task**] theme: avoid forced reflows while the page loads [#1442](https://github.com/McShelby/hugo-theme-relearn/issues/1442)
+- [**task**] mermaid: update d3-zoom to 3.0.1 [#1431](https://github.com/McShelby/hugo-theme-relearn/issues/1431)
+- [**task**] openapi: update SwaggerUI to 5.36.0 [#1430](https://github.com/McShelby/hugo-theme-relearn/issues/1430)
+- [**task**] search: update Lunr Languages to 1.24.0 [#1429](https://github.com/McShelby/hugo-theme-relearn/issues/1429)
+- [**task**] mermaid: update Mermaid to 12.4.1 [#1428](https://github.com/McShelby/hugo-theme-relearn/issues/1428)
+- [**task**] theme: update js-yaml to 5.5.0 [#1426](https://github.com/McShelby/hugo-theme-relearn/issues/1426)
+- [**task**] build: check vendored third-party components for updates [#1425](https://github.com/McShelby/hugo-theme-relearn/issues/1425)
+- [**task**] security: vendored js-yaml 4.1.1 has known vulnerabilities, please update to ≥ 4.3.2 [#1424](https://github.com/McShelby/hugo-theme-relearn/issues/1424)
+- [**task**] theme: don't use CSS selectors the browser tests against all of it [#1422](https://github.com/McShelby/hugo-theme-relearn/issues/1422)
+- [**task**] build: automate screenshots [#1416](https://github.com/McShelby/hugo-theme-relearn/issues/1416)
+- [**task**][**change**] release: rename the x tag to latest [#1409](https://github.com/McShelby/hugo-theme-relearn/issues/1409)
+- [**task**] print: keep content together across sheets and show where external links lead [#1403](https://github.com/McShelby/hugo-theme-relearn/issues/1403)
+- [**task**] test: keep the recorded Hugo version while the output stays the same [#1399](https://github.com/McShelby/hugo-theme-relearn/issues/1399)
+
+---
+
+## 9.5.2 (2026-11-14)
+
+### Fixes
+
+- [**bug**] topbar: show the buttons with the first paint [#1395](https://github.com/McShelby/hugo-theme-relearn/issues/1395)
+- [**bug**] menu: show the active entry without a jump on page load [#1394](https://github.com/McShelby/hugo-theme-relearn/issues/1394)
+- [**bug**] theme: stop cutting off letters at the edges of headings [#1393](https://github.com/McShelby/hugo-theme-relearn/issues/1393)
+
+### Maintenance
+
+- [**task**] print: show where each printed page belongs [#1397](https://github.com/McShelby/hugo-theme-relearn/issues/1397)
+- [**task**] theme: fade in icons that arrive after the page [#1396](https://github.com/McShelby/hugo-theme-relearn/issues/1396)
+- [**task**] theme: replace workarounds with what browsers provide by now [#1392](https://github.com/McShelby/hugo-theme-relearn/issues/1392)
+
+---
+
+## 9.5.1 (2026-11-13)
+
+### Fixes
+
+- [**bug**] print: use the width of the paper [#1389](https://github.com/McShelby/hugo-theme-relearn/issues/1389)
+- [**bug**] theme: build time regression since 9.3.0 [#1388](https://github.com/McShelby/hugo-theme-relearn/issues/1388)
+- [**bug**] print: draw lines and frames dark enough for paper [#1387](https://github.com/McShelby/hugo-theme-relearn/issues/1387)
+
+### Maintenance
+
+- [**task**] openapi: update swagger-ui to 5.35.0 [#1391](https://github.com/McShelby/hugo-theme-relearn/issues/1391)
+- [**task**] mermaid: draw large graphs without freezing the page [#1390](https://github.com/McShelby/hugo-theme-relearn/issues/1390)
+
+---
+
+## 9.5.0 (2026-10-31)
+
+### Enhancements
+
+- [**feature**][**change**] cards: restyle the hover of linked cards [#1380](https://github.com/McShelby/hugo-theme-relearn/issues/1380)
+- [**feature**] search: load the index only once a search is about to happen [#1373](https://github.com/McShelby/hugo-theme-relearn/issues/1373)
+- [**feature**] theme: improve build performance [#1372](https://github.com/McShelby/hugo-theme-relearn/issues/1372)
+- [**feature**] mermaid: draw the graphs of the print version one at a time [#1362](https://github.com/McShelby/hugo-theme-relearn/issues/1362)
+- [**feature**][**change**] topbar: show button titles depending on the screen width [#1359](https://github.com/McShelby/hugo-theme-relearn/issues/1359)
+- [**feature**] image: set a default size in image effects [#1358](https://github.com/McShelby/hugo-theme-relearn/issues/1358)
+
+### Fixes
+
+- [**bug**] a11y: let the tab key continue from where was clicked [#1383](https://github.com/McShelby/hugo-theme-relearn/issues/1383)
+- [**bug**] a11y: make the menu expander a click target of its own [#1382](https://github.com/McShelby/hugo-theme-relearn/issues/1382)
+- [**bug**] cards: make the content of linked cards usable [#1381](https://github.com/McShelby/hugo-theme-relearn/issues/1381)
+- [**bug**] table: draw all borders in Firefox [#1368](https://github.com/McShelby/hugo-theme-relearn/issues/1368)
+- [**bug**] button: center the icon without making the button taller [#1366](https://github.com/McShelby/hugo-theme-relearn/issues/1366)
+- [**bug**] print: put all graphs and specs on paper in Firefox and Safari [#1364](https://github.com/McShelby/hugo-theme-relearn/issues/1364)
+- [**bug**] print: draw Mermaid and OpenAPI with the colors of the print variant [#1363](https://github.com/McShelby/hugo-theme-relearn/issues/1363)
+- [**bug**] theme: make elements use letter-spacing variable as expected [#1357](https://github.com/McShelby/hugo-theme-relearn/issues/1357)
+
+### Maintenance
+
+- [**task**] search: update lunr-languages to 1.24.0 [#1385](https://github.com/McShelby/hugo-theme-relearn/issues/1385)
+- [**task**] theme: tidy up the ids of the skip link and the search page [#1384](https://github.com/McShelby/hugo-theme-relearn/issues/1384)
+- [**task**] theme: stop reading reserved front matter via .Params [#1377](https://github.com/McShelby/hugo-theme-relearn/issues/1377)
+- [**task**] theme: prepare for Hugo's new template structure [#1376](https://github.com/McShelby/hugo-theme-relearn/issues/1376)
+- [**task**][**change**] mermaid: update to 12.2.0 [#1375](https://github.com/McShelby/hugo-theme-relearn/issues/1375)
+- [**task**] theme: use Language.Name instead of deprecated Language.Lang [#1374](https://github.com/McShelby/hugo-theme-relearn/issues/1374)
+- [**task**][**change**] math: deprecate delimiters in shortcode and KaTeX options in math [#1370](https://github.com/McShelby/hugo-theme-relearn/issues/1370)
+- [**task**] theme: fix the download URL of Roboto Flex [#1369](https://github.com/McShelby/hugo-theme-relearn/issues/1369)
+- [**task**][**change**] button: deprecate iconposition parameter [#1367](https://github.com/McShelby/hugo-theme-relearn/issues/1367)
+- [**task**] print: use the standard print-color-adjust property [#1365](https://github.com/McShelby/hugo-theme-relearn/issues/1365)
+- [**task**] theme: switch all layout widths by the width classes [#1361](https://github.com/McShelby/hugo-theme-relearn/issues/1361)
+- [**task**] theme: adapt to plainify changes of Hugo 0.169 [#1360](https://github.com/McShelby/hugo-theme-relearn/issues/1360)
+
+---
+
+## 9.4.0 (2026-10-25)
+
+### Enhancements
+
+- [**feature**] search: keep the suggestions above the virtual keyboard [#1355](https://github.com/McShelby/hugo-theme-relearn/issues/1355)
+- [**feature**] variant: give tome code, menu and topbar the same background [#1352](https://github.com/McShelby/hugo-theme-relearn/issues/1352)
+- [**feature**] boxes: add purple color style [#1349](https://github.com/McShelby/hugo-theme-relearn/issues/1349)
+- [**feature**] search: generate pure JSON `searchindex` file [#1348](https://github.com/McShelby/hugo-theme-relearn/issues/1348)
+- [**feature**] figure: support image effects [#1346](https://github.com/McShelby/hugo-theme-relearn/issues/1346)
+- [**feature**] theme: improve readability of body text [#1345](https://github.com/McShelby/hugo-theme-relearn/issues/1345)
+- [**feature**] table: make columns sortable [#1339](https://github.com/McShelby/hugo-theme-relearn/issues/1339)
+
+### Fixes
+
+- [**bug**][**change**] theme: make user input safe [#1347](https://github.com/McShelby/hugo-theme-relearn/issues/1347)
+- [**bug**] menu: make the selects operable by keyboard again [#1344](https://github.com/McShelby/hugo-theme-relearn/issues/1344)
+- [**bug**] variant: give the icons of action buttons enough contrast [#1341](https://github.com/McShelby/hugo-theme-relearn/issues/1341)
+
+### Maintenance
+
+- [**task**] openapi: update swagger-ui to 5.34.0 [#1356](https://github.com/McShelby/hugo-theme-relearn/issues/1356)
+- [**task**] menu: show the select lists like the search suggestions [#1354](https://github.com/McShelby/hugo-theme-relearn/issues/1354)
+- [**task**] boxes: show notes in yellow [#1343](https://github.com/McShelby/hugo-theme-relearn/issues/1343)
+- [**task**] theme: show the page date with the calendar days icon [#1342](https://github.com/McShelby/hugo-theme-relearn/issues/1342)
+- [**task**] docs: write commit messages with type and scope [#1340](https://github.com/McShelby/hugo-theme-relearn/issues/1340)
+
+---
+
+## 9.3.1 (2026-10-21)
+
+### Fixes
+
+- [**bug**] scrollbar: improve scrollbars coloring [#1337](https://github.com/McShelby/hugo-theme-relearn/issues/1337)
+
+### Maintenance
+
+- [**task**] docs: write front matter and configuration in YAML [#1338](https://github.com/McShelby/hugo-theme-relearn/issues/1338)
+- [**task**] syntaxhighlight: use gruvbox for the tome variants [#1336](https://github.com/McShelby/hugo-theme-relearn/issues/1336)
+- [**task**] build: update infra baselines after a release [#1335](https://github.com/McShelby/hugo-theme-relearn/issues/1335)
+
+---
+
+## 9.3.0 (2026-10-18)
+
+### Enhancements
+
+- [**feature**] print: show logo and title in front of the breadcrumbs [#1334](https://github.com/McShelby/hugo-theme-relearn/issues/1334)
+- [**feature**][**change**] boxes: add yellow color [#1332](https://github.com/McShelby/hugo-theme-relearn/issues/1332)
+- [**feature**] variant: add tome variants [#1331](https://github.com/McShelby/hugo-theme-relearn/issues/1331)
+- [**feature**] theme: publish only the fonts a site uses [#1330](https://github.com/McShelby/hugo-theme-relearn/issues/1330)
+- [**feature**][**change**] variant: choose the variant used for printing [#1328](https://github.com/McShelby/hugo-theme-relearn/issues/1328)
+- [**feature**] theme: adjust to tinted backgrounds [#1326](https://github.com/McShelby/hugo-theme-relearn/issues/1326)
+- [**feature**] variant: group entries of the variant switcher [#1322](https://github.com/McShelby/hugo-theme-relearn/issues/1322)
+- [**feature**][**change**] variant: derive borders and table fills from neutral box color [#1319](https://github.com/McShelby/hugo-theme-relearn/issues/1319)
+
+### Fixes
+
+- [**bug**] theme: don't animate changes made while the page was out of sight [#1333](https://github.com/McShelby/hugo-theme-relearn/issues/1333)
+- [**bug**] theme: let the logo set weight, variation settings and letter spacing of its font [#1325](https://github.com/McShelby/hugo-theme-relearn/issues/1325)
+- [**bug**] theme: space own content-header.html like the tags [#1321](https://github.com/McShelby/hugo-theme-relearn/issues/1321)
+- [**bug**] tabs: align handles of nested tab views with their box [#1320](https://github.com/McShelby/hugo-theme-relearn/issues/1320)
+- [**bug**] print: break page before first subpage [#1318](https://github.com/McShelby/hugo-theme-relearn/issues/1318)
+
+### Maintenance
+
+- [**task**] theme: get rid of nucleus.css [#1329](https://github.com/McShelby/hugo-theme-relearn/issues/1329)
+- [**task**][**change**] headings: print h1 non-caps [#1327](https://github.com/McShelby/hugo-theme-relearn/issues/1327)
+- [**task**][**change**] variant: move logo into params of the variant [#1324](https://github.com/McShelby/hugo-theme-relearn/issues/1324)
+- [**task**][**change**] variant: deprecate relearn-bright [#1323](https://github.com/McShelby/hugo-theme-relearn/issues/1323)
+- [**task**] build: keep hand-written releasenotes on release [#1315](https://github.com/McShelby/hugo-theme-relearn/issues/1315)
+- [**task**] build: run gren on the pinned node version [#1314](https://github.com/McShelby/hugo-theme-relearn/issues/1314)
+
+---
+
+## 9.2.1 (2026-10-11)
+
+### Fixes
+
+- [**bug**] pages: ignore front matter if pageref is given [#1313](https://github.com/McShelby/hugo-theme-relearn/issues/1313)
+- [**bug**] resources: only print if at least one is found [#1312](https://github.com/McShelby/hugo-theme-relearn/issues/1312)
+- [**bug**] menu: align order of continued taxonomy terms with prev/next [#1311](https://github.com/McShelby/hugo-theme-relearn/issues/1311)
+
+---
+
+## 9.2.0 (2026-10-10)
+
+### Enhancements
+
+- [**feature**] menu: support continuation for hugo menus [#1309](https://github.com/McShelby/hugo-theme-relearn/issues/1309)
+- [**feature**] taxonomy: make output formats work [#1308](https://github.com/McShelby/hugo-theme-relearn/issues/1308)
+- [**feature**] search: make dedicated search page printable [#1307](https://github.com/McShelby/hugo-theme-relearn/issues/1307)
+- [**feature**] mermaid: make graphs linkable similar to images [#1302](https://github.com/McShelby/hugo-theme-relearn/issues/1302)
+- [**feature**][**change**] theme: add deprecation warnings [#1297](https://github.com/McShelby/hugo-theme-relearn/issues/1297)
+- [**feature**] generator: fix multiple issues [#1296](https://github.com/McShelby/hugo-theme-relearn/issues/1296)
+- [**feature**] mermaid: enlarge width to content [#1294](https://github.com/McShelby/hugo-theme-relearn/issues/1294)
+- [**feature**] mermaid: improve zoomable graphs [#1292](https://github.com/McShelby/hugo-theme-relearn/issues/1292)
+- [**feature**] openapi: support lang parameter [#1291](https://github.com/McShelby/hugo-theme-relearn/issues/1291)
+- [**feature**] menu: improve controls [#1289](https://github.com/McShelby/hugo-theme-relearn/issues/1289)
+- [**feature**] theme: animate expander [#1288](https://github.com/McShelby/hugo-theme-relearn/issues/1288)
+- [**feature**] theme: rounded corners [#1285](https://github.com/McShelby/hugo-theme-relearn/issues/1285)
+- [**feature**] a11y: add contrast variant [#1283](https://github.com/McShelby/hugo-theme-relearn/issues/1283)
+- [**feature**] a11y: officially support accessibility [#1282](https://github.com/McShelby/hugo-theme-relearn/issues/1282)
+- [**feature**][**change**] topbar: make it configurable similar to sidebar [#1281](https://github.com/McShelby/hugo-theme-relearn/issues/1281)
+- [**feature**][**change**] versioning: use Hugo's matrix feature [#1280](https://github.com/McShelby/hugo-theme-relearn/issues/1280)
+- [**feature**] blockquote: support attribution attributes [#1278](https://github.com/McShelby/hugo-theme-relearn/issues/1278)
+- [**feature**] resources: add pageref parameter [#1276](https://github.com/McShelby/hugo-theme-relearn/issues/1276)
+- [**feature**][**change**] children: rewrite as pages shortcode [#1273](https://github.com/McShelby/hugo-theme-relearn/issues/1273)
+- [**feature**][**change**] math: switch from MathJax to Katex [#1271](https://github.com/McShelby/hugo-theme-relearn/issues/1271)
+- [**feature**][**change**] table: support merging cells [#1267](https://github.com/McShelby/hugo-theme-relearn/issues/1267)
+- [**feature**] theme: add SBOM [#1265](https://github.com/McShelby/hugo-theme-relearn/issues/1265)
+- [**feature**] theme: avoid Javascript in HTML pages to support CSP [#1264](https://github.com/McShelby/hugo-theme-relearn/issues/1264)
+- [**feature**] a11y: improve content flow and landmarks [#1258](https://github.com/McShelby/hugo-theme-relearn/issues/1258)
+- [**feature**][**change**] taxonomy: support additional custom grouping [#1194](https://github.com/McShelby/hugo-theme-relearn/issues/1194)
+- [**feature**] breadcrumbs: show full text on hover if overflow hides it [#1191](https://github.com/McShelby/hugo-theme-relearn/issues/1191)
+- [**feature**] mermaid: open diagram on full screen [#1131](https://github.com/McShelby/hugo-theme-relearn/issues/1131)
+
+### Fixes
+
+- [**bug**] variant: improve legacy variants [#1306](https://github.com/McShelby/hugo-theme-relearn/issues/1306)
+- [**bug**][**change**] search: don't bury exact hits under similar words [#1300](https://github.com/McShelby/hugo-theme-relearn/issues/1300)
+- [**bug**] variant: fix some neon issues [#1298](https://github.com/McShelby/hugo-theme-relearn/issues/1298)
+- [**bug**] theme: don't mix up localstorage for different projects [#1295](https://github.com/McShelby/hugo-theme-relearn/issues/1295)
+- [**bug**] boxstyle: keep title if no i18n text was found [#1293](https://github.com/McShelby/hugo-theme-relearn/issues/1293)
+- [**bug**] code: fix tab focus [#1290](https://github.com/McShelby/hugo-theme-relearn/issues/1290)
+- [**bug**] print: improve [#1287](https://github.com/McShelby/hugo-theme-relearn/issues/1287)
+- [**bug**] tags: fix visual gap [#1284](https://github.com/McShelby/hugo-theme-relearn/issues/1284)
+- [**bug**] theme: fix heading scrolling when select element has focus [#1268](https://github.com/McShelby/hugo-theme-relearn/issues/1268)
+
+### Maintenance
+
+- [**task**] logo: rename direction to layout [#1310](https://github.com/McShelby/hugo-theme-relearn/issues/1310)
+- [**task**] menu: make elements multiinstanceable [#1304](https://github.com/McShelby/hugo-theme-relearn/issues/1304)
+- [**task**] build: get rid of deprecation warnings in GitHub Actions [#1301](https://github.com/McShelby/hugo-theme-relearn/issues/1301)
+- [**task**] openapi: switch to shadow DOM [#1299](https://github.com/McShelby/hugo-theme-relearn/issues/1299)
+- [**task**][**change**] expand: retire in favor to details [#1279](https://github.com/McShelby/hugo-theme-relearn/issues/1279)
+- [**task**] openapi: update swagger-ui to 5.33.0 [#1275](https://github.com/McShelby/hugo-theme-relearn/issues/1275)
+- [**task**][**change**] notice: rename to callout [#1272](https://github.com/McShelby/hugo-theme-relearn/issues/1272)
+- [**task**] theme: modernize some JavaScript [#1269](https://github.com/McShelby/hugo-theme-relearn/issues/1269)
+
+---
+
+## 9.1.0 (2026-09-13)
+
+### Enhancements
+
+- [**feature**] i18n: split pt into true pt and pt-BR [#1260](https://github.com/McShelby/hugo-theme-relearn/issues/1260)
+- [**feature**] edit: support filesystem edit paths [#1252](https://github.com/McShelby/hugo-theme-relearn/issues/1252)
+- [**feature**] theme: switch cache busting to fingerprint [#1249](https://github.com/McShelby/hugo-theme-relearn/issues/1249)
+- [**feature**] cards: improve a11y alt text in generated img tag [#1203](https://github.com/McShelby/hugo-theme-relearn/issues/1203)
+
+### Fixes
+
+- [**bug**] dependencies: don't ignore header dependencies of nested pages for print [#1263](https://github.com/McShelby/hugo-theme-relearn/issues/1263)
+- [**bug**] mermaid: defer drawing [#1262](https://github.com/McShelby/hugo-theme-relearn/issues/1262)
+- [**bug**] search: fix scrolling into view for menu items [#1261](https://github.com/McShelby/hugo-theme-relearn/issues/1261)
+- [**bug**] openapi: fix various issues [#1254](https://github.com/McShelby/hugo-theme-relearn/issues/1254)
+- [**bug**] image: support width/height to avoid layout shift [#1251](https://github.com/McShelby/hugo-theme-relearn/issues/1251)
+- [**bug**] theme: fix stray \r in windows build [#1250](https://github.com/McShelby/hugo-theme-relearn/issues/1250)
+- [**bug**] link: fix occasional crash in checker [#1246](https://github.com/McShelby/hugo-theme-relearn/issues/1246)
+- [**bug**] search: disarm internal `_relearn` page rendered in non-default languages [#1245](https://github.com/McShelby/hugo-theme-relearn/issues/1245)
+- [**bug**][**upstream**] search: fix Lunr searching for numbers only [#1240](https://github.com/McShelby/hugo-theme-relearn/issues/1240)
+- [**bug**] logo: fix added fill for inlined SVG [#1236](https://github.com/McShelby/hugo-theme-relearn/issues/1236)
+- [**bug**] logo: fix cut off title for scripts with diacritics [#1233](https://github.com/McShelby/hugo-theme-relearn/issues/1233)
+- [**bug**] theme: fix body width override [#1223](https://github.com/McShelby/hugo-theme-relearn/issues/1223)
+- [**bug**] clipboard: let it work over http connections [#1222](https://github.com/McShelby/hugo-theme-relearn/issues/1222)
+- [**bug**] i18n: nl change "Fooi" to "Tip" [#1221](https://github.com/McShelby/hugo-theme-relearn/issues/1221)
+- [**bug**] logo: not showing when auto variants are not set explicitly [#1214](https://github.com/McShelby/hugo-theme-relearn/issues/1214)
+- [**bug**] children: multi-line description does not look nice [#1213](https://github.com/McShelby/hugo-theme-relearn/issues/1213)
+- [**bug**] children: bad links for children with ampersand in their name [#1212](https://github.com/McShelby/hugo-theme-relearn/issues/1212)
+- [**bug**] children: sort doesn't sort as documented [#1198](https://github.com/McShelby/hugo-theme-relearn/issues/1198)
+- [**bug**] taxonomy: fix term page url if term contains special chars [#1197](https://github.com/McShelby/hugo-theme-relearn/issues/1197)
+
+### Maintenance
+
+- [**task**] mermaid: update to 11.17.2 [#1257](https://github.com/McShelby/hugo-theme-relearn/issues/1257)
+- [**task**] fontawesome: update to 7.3.1 [#1256](https://github.com/McShelby/hugo-theme-relearn/issues/1256)
+- [**task**] math: update MathJax to 4.1.3 [#1255](https://github.com/McShelby/hugo-theme-relearn/issues/1255)
+- [**task**] openapi: update swagger-ui to 5.32.15 [#1253](https://github.com/McShelby/hugo-theme-relearn/issues/1253)
+- [**task**] build: implement CI testing [#1247](https://github.com/McShelby/hugo-theme-relearn/issues/1247)
+- [**task**] menu: remove references for deprecated `menuTitle` [#1225](https://github.com/McShelby/hugo-theme-relearn/issues/1225)
+- [**task**] theme: remove recent Hugo deprecations [#1219](https://github.com/McShelby/hugo-theme-relearn/issues/1219)
+- [**task**] security: update dependency to address CVEs [#1215](https://github.com/McShelby/hugo-theme-relearn/issues/1215)
+- [**task**] scrollbar: remove PerfectScrollbar [#1187](https://github.com/McShelby/hugo-theme-relearn/issues/1187)
+
+---
+
+## 9.0.3 (2026-01-01)
+
+### Fixes
+
+- [**bug**] theme: crash with Hugo 0.154.0 [#1195](https://github.com/McShelby/hugo-theme-relearn/issues/1195)
+
+---
+
+## 9.0.2 (2026-01-01)
+
+### Fixes
+
+- [**bug**] notice: setting custom titles with Markdown syntax doesn't work [#1193](https://github.com/McShelby/hugo-theme-relearn/issues/1193)
+- [**bug**] taxonomy: support sorting [#1192](https://github.com/McShelby/hugo-theme-relearn/issues/1192)
+- [**bug**] theme: improve version display in footer [#1190](https://github.com/McShelby/hugo-theme-relearn/issues/1190)
+
+---
+
+## 9.0.1 (2025-12-29)
+
+### Fixes
+
+- [**bug**] children: remove false url check warning if baseURL contains subdirectory [#1189](https://github.com/McShelby/hugo-theme-relearn/issues/1189)
+
+---
+
+## 9.0.0 (2025-12-28)
+
+### Enhancements
+
+- [**feature**][**breaking**] children: add group layout [#1183](https://github.com/McShelby/hugo-theme-relearn/issues/1183)
+- [**feature**][**change**] expand: fix minor quirks [#1182](https://github.com/McShelby/hugo-theme-relearn/issues/1182)
+- [**feature**] taxonomy: allow layout customization [#1181](https://github.com/McShelby/hugo-theme-relearn/issues/1181)
+- [**feature**] variant: make zen variant more modular [#1177](https://github.com/McShelby/hugo-theme-relearn/issues/1177)
+- [**feature**][**change**] search: fit coloring of search box [#937](https://github.com/McShelby/hugo-theme-relearn/issues/937)
+- [**feature**][**change**] logo: simplify basic usage, allow for extended functionality [#679](https://github.com/McShelby/hugo-theme-relearn/issues/679)
+- [**feature**] search: add CSS variable for styling the hover color [#629](https://github.com/McShelby/hugo-theme-relearn/issues/629)
+
+### Fixes
+
+- [**bug**] expand: open if search term is contained [#1188](https://github.com/McShelby/hugo-theme-relearn/issues/1188)
+- [**bug**] anchor: fix neon variant button color [#1186](https://github.com/McShelby/hugo-theme-relearn/issues/1186)
+- [**bug**] history: fix for localhost [#1185](https://github.com/McShelby/hugo-theme-relearn/issues/1185)
+- [**bug**] openapi: make links colorful again [#1176](https://github.com/McShelby/hugo-theme-relearn/issues/1176)
+- [**bug**][**breaking**] theme: remove fix for some Hugo versions [#1175](https://github.com/McShelby/hugo-theme-relearn/issues/1175)
+- [**bug**] variant: fixing some issues after recent changes [#1172](https://github.com/McShelby/hugo-theme-relearn/issues/1172)
+- [**bug**] theme: remove favicon flickering on page interaction [#1127](https://github.com/McShelby/hugo-theme-relearn/issues/1127)
+
+### Maintenance
+
+- [**task**] width: consolidate naming of width variables [#1184](https://github.com/McShelby/hugo-theme-relearn/issues/1184)
+- [**task**] openapi: use native dark-mode [#1179](https://github.com/McShelby/hugo-theme-relearn/issues/1179)
+- [**task**] theme: use site instead of .Site [#1174](https://github.com/McShelby/hugo-theme-relearn/issues/1174)
+- [**task**][**change**][**upstream**] fontawesome: update to 7.1.0 [#1118](https://github.com/McShelby/hugo-theme-relearn/issues/1118)
+
+---
+
+## 8.3.0 (2025-11-27)
+
+### Enhancements
+
+- [**feature**][**change**] children: adjust image selection for cards [#1169](https://github.com/McShelby/hugo-theme-relearn/issues/1169)
+- [**feature**] toast: remove tooltip and replace it with toast [#1166](https://github.com/McShelby/hugo-theme-relearn/issues/1166)
+- [**feature**] anchor: use button implementation [#1162](https://github.com/McShelby/hugo-theme-relearn/issues/1162)
+- [**feature**] breadcrumbs: show title on mobile [#1161](https://github.com/McShelby/hugo-theme-relearn/issues/1161)
+- [**feature**] tree: accept native `tree` command output [#1159](https://github.com/McShelby/hugo-theme-relearn/issues/1159)
+- [**feature**] frontmatter: update snippets [#1158](https://github.com/McShelby/hugo-theme-relearn/issues/1158)
+- [**feature**] link: add checker for external links [#964](https://github.com/McShelby/hugo-theme-relearn/issues/964)
+
+### Fixes
+
+- [**bug**] anchor: don't replace browser history with clicked anchor [#1163](https://github.com/McShelby/hugo-theme-relearn/issues/1163)
+- [**bug**] cards: description not showing if unsafe HTML is not allowed [#1160](https://github.com/McShelby/hugo-theme-relearn/issues/1160)
+- [**bug**] theme: fix invalid HTML [#1156](https://github.com/McShelby/hugo-theme-relearn/issues/1156)
+
+### Maintenance
+
+- [**task**][**dependencies**] security: js-yaml [#1168](https://github.com/McShelby/hugo-theme-relearn/issues/1168)
+- [**task**] clipboard: use button implementation [#1165](https://github.com/McShelby/hugo-theme-relearn/issues/1165)
+- [**task**] mermaid: use button implementation [#1164](https://github.com/McShelby/hugo-theme-relearn/issues/1164)
+- [**task**] theme: switch to verified release commits [#1157](https://github.com/McShelby/hugo-theme-relearn/issues/1157)
+- [**task**] theme: remove .Scratch with .Store [#948](https://github.com/McShelby/hugo-theme-relearn/issues/948)
+
+---
+
+## 8.2.0 (2025-11-01)
+
+### Enhancements
+
+- [**feature**] button: add more styling [#1154](https://github.com/McShelby/hugo-theme-relearn/issues/1154)
+- [**feature**] boxstyle: support `style` parameter as default for user defined styles [#1149](https://github.com/McShelby/hugo-theme-relearn/issues/1149)
+- [**feature**] i18n: add Danish translation [#1148](https://github.com/McShelby/hugo-theme-relearn/issues/1148)
+- [**feature**] topbar: introduce CSS color variables [#863](https://github.com/McShelby/hugo-theme-relearn/issues/863)
+
+### Fixes
+
+- [**bug**] mermaid: don't ignore codefence zoom attribute [#1150](https://github.com/McShelby/hugo-theme-relearn/issues/1150)
+
+### Maintenance
+
+- [**task**] build: make it build from any directory [#1155](https://github.com/McShelby/hugo-theme-relearn/issues/1155)
+- [**task**] code: regenerate chroma styles [#1152](https://github.com/McShelby/hugo-theme-relearn/issues/1152)
+- [**task**] test: switch to hvm [#1151](https://github.com/McShelby/hugo-theme-relearn/issues/1151)
+
+---
+
+## 8.1.1 (2025-10-05)
+
+### Fixes
+
+- [**bug**] cards: restore compat with Hugo 0.126.3 [#1145](https://github.com/McShelby/hugo-theme-relearn/issues/1145)
+
+---
+
+## 8.1.0 (2025-10-05)
+
+### Enhancements
+
+- [**feature**] tabs: improve a11y [#1144](https://github.com/McShelby/hugo-theme-relearn/issues/1144)
+- [**feature**] cards: create new card shortcode [#1138](https://github.com/McShelby/hugo-theme-relearn/issues/1138)
+- [**feature**][**change**] children: new presentation with cards [#1124](https://github.com/McShelby/hugo-theme-relearn/issues/1124)
+
+### Fixes
+
+- [**bug**] history: fix checkmarks for `canonifyURLs=true` [#1142](https://github.com/McShelby/hugo-theme-relearn/issues/1142)
+- [**bug**] versioning: use consistent language in german translation [#1139](https://github.com/McShelby/hugo-theme-relearn/issues/1139)
+- [**bug**] version: translation text for "Version" is missing [#1133](https://github.com/McShelby/hugo-theme-relearn/issues/1133)
+- [**bug**] tabs: can't toggle tabs with similar names [#1132](https://github.com/McShelby/hugo-theme-relearn/issues/1132)
+
+### Maintenance
+
+- [**task**][**change**] linkeffects: make default `externalLinkTarget` behave like standard [#1143](https://github.com/McShelby/hugo-theme-relearn/issues/1143)
+- [**task**] alias: remove noindex [#1137](https://github.com/McShelby/hugo-theme-relearn/issues/1137)
+
+---
+
+## 8.0.1 (2025-09-11)
+
+### Fixes
+
+- [**bug**] search: improve readability of highlighted text [#1125](https://github.com/McShelby/hugo-theme-relearn/issues/1125)
+- [**bug**] search: fix searching of description with Orama engine [#1115](https://github.com/McShelby/hugo-theme-relearn/issues/1115)
+
+### Maintenance
+
+- [**task**] task: fix release automation [#1128](https://github.com/McShelby/hugo-theme-relearn/issues/1128)
+
+---
+
+## 8.0.0 (2025-07-07)
+
+### Enhancements
+
+- [**feature**][**change**] theme: make H1 CSS inheritance reasonable [#1111](https://github.com/McShelby/hugo-theme-relearn/issues/1111)
+- [**feature**] search: mark each word of a multi word in-page search independently [#1106](https://github.com/McShelby/hugo-theme-relearn/issues/1106)
+- [**feature**] theme: optimize display of main heading on mobile [#1100](https://github.com/McShelby/hugo-theme-relearn/issues/1100)
+- [**feature**][**change**] theme: use Hugo's default sort order if no `ordersectionsby` was set [#1092](https://github.com/McShelby/hugo-theme-relearn/issues/1092)
+- [**feature**][**breaking**] search: add more filtering options for results [#407](https://github.com/McShelby/hugo-theme-relearn/issues/407)
+
+### Fixes
+
+- [**bug**] breadcrumbs: fix spacing of separator [#1108](https://github.com/McShelby/hugo-theme-relearn/issues/1108)
+- [**bug**] openapi: fix duplicated baseURL for swagger-ui.css [#1102](https://github.com/McShelby/hugo-theme-relearn/issues/1102)
+- [**bug**] children: fix broken console warning [#1099](https://github.com/McShelby/hugo-theme-relearn/issues/1099)
+- [**bug**] clipboard: fix link when using special characters [#1097](https://github.com/McShelby/hugo-theme-relearn/issues/1097)
+- [**bug**] i18n: fix spelling mistake for spanish [#1090](https://github.com/McShelby/hugo-theme-relearn/issues/1090)
+
+### Maintenance
+
+- [**task**] openapi: update swagger-ui to 5.26.1 [#1114](https://github.com/McShelby/hugo-theme-relearn/issues/1114)
+- [**task**] mermaid: update to 11.8.0 [#1113](https://github.com/McShelby/hugo-theme-relearn/issues/1113)
+- [**task**][**breaking**] theme: compatibility with Hugo 0.146.0 and newer [#1086](https://github.com/McShelby/hugo-theme-relearn/issues/1086)
+- [**task**] tree: simplify code [#1085](https://github.com/McShelby/hugo-theme-relearn/issues/1085)
+
+---
+
+## 7.6.1 (2025-03-30)
+
+### Enhancements
+
+- [**feature**] lists: unify list margins [#1080](https://github.com/McShelby/hugo-theme-relearn/issues/1080)
+- [**feature**] tree: reduce margin [#1079](https://github.com/McShelby/hugo-theme-relearn/issues/1079)
+- [**feature**] versioning: add unique class to warning [#1078](https://github.com/McShelby/hugo-theme-relearn/issues/1078)
+- [**feature**] clipboard: size inline code to fit surrounding text [#1077](https://github.com/McShelby/hugo-theme-relearn/issues/1077)
+
+---
+
+## 7.6.0 (2025-03-25)
+
+### Enhancements
+
+- [**feature**] cookieconsent: prepare theme and docs [#1070](https://github.com/McShelby/hugo-theme-relearn/issues/1070)
+- [**feature**] icon: add `style` and `color` options [#1068](https://github.com/McShelby/hugo-theme-relearn/issues/1068)
+- [**feature**] tree: add new shortcode [#1067](https://github.com/McShelby/hugo-theme-relearn/issues/1067)
+- [**feature**] switcher: reset selection after browser back navigation [#1065](https://github.com/McShelby/hugo-theme-relearn/issues/1065)
+- [**feature**] menu: make footer area configurable [#1059](https://github.com/McShelby/hugo-theme-relearn/issues/1059)
+- [**feature**] menu: make header area configurable [#1057](https://github.com/McShelby/hugo-theme-relearn/issues/1057)
+- [**feature**] theme: add version switcher [#1050](https://github.com/McShelby/hugo-theme-relearn/issues/1050)
+- [**feature**] taxonomy: respect user-defined boxstyle for term-list [#1047](https://github.com/McShelby/hugo-theme-relearn/issues/1047)
+- [**feature**] i18n: add Ukrainian translation [#1045](https://github.com/McShelby/hugo-theme-relearn/issues/1045)
+
+### Fixes
+
+- [**bug**] link: check fragments on same page [#1060](https://github.com/McShelby/hugo-theme-relearn/issues/1060)
+
+### Maintenance
+
+- [**task**] openapi: update swagger-ui to 5.20.1 [#1063](https://github.com/McShelby/hugo-theme-relearn/issues/1063)
+
+---
+
+## 7.5.0 (2025-03-04)
+
+### Enhancements
+
+- [**feature**][**change**] rtl: fix alignment of buttons [#1039](https://github.com/McShelby/hugo-theme-relearn/issues/1039)
+- [**feature**] code: add copy-to-clipboard to pre-only elements [#1036](https://github.com/McShelby/hugo-theme-relearn/issues/1036)
+
+### Fixes
+
+- [**bug**] code: fixing negative margin on inline clipboard [#1038](https://github.com/McShelby/hugo-theme-relearn/issues/1038)
+- [**bug**] tooltip: make font reliable [#1037](https://github.com/McShelby/hugo-theme-relearn/issues/1037)
+- [**bug**] code: avoid inline code to display above sticky table headers [#1035](https://github.com/McShelby/hugo-theme-relearn/issues/1035)
+
+### Maintenance
+
+- [**task**] openapi: update swagger-ui to 5.19.0 [#1041](https://github.com/McShelby/hugo-theme-relearn/issues/1041)
+- [**task**][**change**] theme: move dependencies from static to assets [#1040](https://github.com/McShelby/hugo-theme-relearn/issues/1040)
+
+---
+
+## 7.4.1 (2025-02-19)
+
+### Fixes
+
+- [**bug**] theme: custom.css not written to public [#1033](https://github.com/McShelby/hugo-theme-relearn/issues/1033)
+- [**bug**] print: block code has to much bottom margin in FF [#1030](https://github.com/McShelby/hugo-theme-relearn/issues/1030)
+
+---
+
+## 7.4.0 (2025-02-18)
+
+### Enhancements
+
+- [**feature**] theme: make content footer configurable [#1025](https://github.com/McShelby/hugo-theme-relearn/issues/1025)
+- [**feature**] favicon: respect assets directory [#1023](https://github.com/McShelby/hugo-theme-relearn/issues/1023)
+- [**feature**] code: wrap inline code if necessary [#1022](https://github.com/McShelby/hugo-theme-relearn/issues/1022)
+- [**feature**] image: support for inlining image content [#1019](https://github.com/McShelby/hugo-theme-relearn/issues/1019)
+- [**feature**] search: remove warning for deprecated JSON output format [#1017](https://github.com/McShelby/hugo-theme-relearn/issues/1017)
+- [**feature**] children: improve if listed as headings [#1015](https://github.com/McShelby/hugo-theme-relearn/issues/1015)
+- [**feature**] menu: adjust contrast of zen variants [#1013](https://github.com/McShelby/hugo-theme-relearn/issues/1013)
+- [**feature**] logo: make header color configurable [#1012](https://github.com/McShelby/hugo-theme-relearn/issues/1012)
+- [**feature**] theme: add compat way of including scripts [#1009](https://github.com/McShelby/hugo-theme-relearn/issues/1009)
+- [**feature**][**change**] menu: support downloadable links [#1008](https://github.com/McShelby/hugo-theme-relearn/issues/1008)
+- [**feature**] link: add check for menu links [#1002](https://github.com/McShelby/hugo-theme-relearn/issues/1002)
+- [**feature**] theme: add new source output format [#1001](https://github.com/McShelby/hugo-theme-relearn/issues/1001)
+- [**feature**] openapi: make collapse-all work for tag sections [#999](https://github.com/McShelby/hugo-theme-relearn/issues/999)
+- [**feature**] theme: make table headers sticky [#997](https://github.com/McShelby/hugo-theme-relearn/issues/997)
+- [**feature**] link: add ignore list to checker to skip certain URLs [#971](https://github.com/McShelby/hugo-theme-relearn/issues/971)
+- [**feature**] menu: increase expander left margin [#943](https://github.com/McShelby/hugo-theme-relearn/issues/943)
+- [**feature**][**change**] link: support link variations through query parameter [#850](https://github.com/McShelby/hugo-theme-relearn/issues/850)
+
+### Fixes
+
+- [**bug**] include: a11y: remove first heading for screen reader if hideFirstHeading [#1028](https://github.com/McShelby/hugo-theme-relearn/issues/1028)
+- [**bug**] breadcrumbs: default to site title for home page [#1027](https://github.com/McShelby/hugo-theme-relearn/issues/1027)
+- [**bug**] breadcrumb: fix Google Search Console errors [#1026](https://github.com/McShelby/hugo-theme-relearn/issues/1026)
+- [**bug**] mermaid: tooltips cause page layout to shift [#1021](https://github.com/McShelby/hugo-theme-relearn/issues/1021)
+- [**bug**] scroll: live reload doesn't preserve the scroll position [#1014](https://github.com/McShelby/hugo-theme-relearn/issues/1014)
+- [**bug**] theme: guard access to page.File.Filename [#1005](https://github.com/McShelby/hugo-theme-relearn/issues/1005)
+- [**bug**] variant: fix table contrast issue [#998](https://github.com/McShelby/hugo-theme-relearn/issues/998)
+
+### Maintenance
+
+- [**task**] docs: move docs and provide a simple exampleSite [#1003](https://github.com/McShelby/hugo-theme-relearn/issues/1003)
+
+---
+
+## 7.3.2 (2025-01-26)
+
+### Fixes
+
+- [**bug**] scroll: fix high cpu usage [#996](https://github.com/McShelby/hugo-theme-relearn/issues/996)
+- [**bug**] a11y: don't select a11y helper text in selection [#993](https://github.com/McShelby/hugo-theme-relearn/issues/993)
+- [**bug**] headings: add anchor link in nested shortcode [#992](https://github.com/McShelby/hugo-theme-relearn/issues/992)
+- [**bug**] highlight: make copy of selection work with `noClasses=true` [#991](https://github.com/McShelby/hugo-theme-relearn/issues/991)
+
+---
+
+## 7.3.1 (2025-01-03)
+
+### Fixes
+
+- [**bug**] taxonomy: fix rendering if `unsafe=false` [#986](https://github.com/McShelby/hugo-theme-relearn/issues/986)
+- [**bug**] bug: missing translations for Markdown topbar button [#985](https://github.com/McShelby/hugo-theme-relearn/issues/985)
+
+---
+
+## 7.3.0 (2025-01-02)
+
+### Enhancements
+
+- [**feature**] clipboard: make copy button reachable by keyboard [#983](https://github.com/McShelby/hugo-theme-relearn/issues/983)
+- [**feature**] a11y: use native button elements where appropriate [#982](https://github.com/McShelby/hugo-theme-relearn/issues/982)
+- [**feature**] markdown: support new output format [#979](https://github.com/McShelby/hugo-theme-relearn/issues/979)
+- [**feature**] topbar: improve button configuration [#978](https://github.com/McShelby/hugo-theme-relearn/issues/978)
+- [**feature**] details: support built-in Hugo shortcode [#957](https://github.com/McShelby/hugo-theme-relearn/issues/957)
+
+### Fixes
+
+- [**bug**] notice: avoid tab focus for non-expandable boxes [#977](https://github.com/McShelby/hugo-theme-relearn/issues/977)
+- [**bug**] variant: fix importing base variants [#974](https://github.com/McShelby/hugo-theme-relearn/issues/974)
+
+---
+
+## 7.2.1 (2024-12-10)
+
+### Fixes
+
+- [**bug**] notice: links aren't clickable [#968](https://github.com/McShelby/hugo-theme-relearn/issues/968)
+- [**bug**] shortcodes: correctly detect empty shortcode content [#966](https://github.com/McShelby/hugo-theme-relearn/issues/966)
+
+---
+
+## 7.2.0 (2024-12-08)
+
+### Enhancements
+
+- [**feature**] theme: add Persian language [#961](https://github.com/McShelby/hugo-theme-relearn/issues/961)
+- [**feature**] notice: add parameter groupid [#954](https://github.com/McShelby/hugo-theme-relearn/issues/954)
+- [**feature**] notice: improve accessibility of notice title [#897](https://github.com/McShelby/hugo-theme-relearn/issues/897)
+
+### Fixes
+
+- [**bug**] mermaid: print preview closes automatically after opening [#959](https://github.com/McShelby/hugo-theme-relearn/issues/959)
+- [**bug**] mermaid: escape diagram the recommended way [#950](https://github.com/McShelby/hugo-theme-relearn/issues/950)
+- [**bug**] search: fix compat error with Hugo 0.126.0 [#949](https://github.com/McShelby/hugo-theme-relearn/issues/949)
+- [**bug**][**change**] theme: fix flash on non-default variant [#757](https://github.com/McShelby/hugo-theme-relearn/issues/757)
+
+### Maintenance
+
+- [**task**] menu: replace clumsy expand implementation [#955](https://github.com/McShelby/hugo-theme-relearn/issues/955)
+- [**task**][**change**] expand: use notice internally [#953](https://github.com/McShelby/hugo-theme-relearn/issues/953)
+- [**task**] mermaid: update to 11.4.1 [#951](https://github.com/McShelby/hugo-theme-relearn/issues/951)
+- [**task**] theme: leverage code styling config [#947](https://github.com/McShelby/hugo-theme-relearn/issues/947)
+
+---
+
+## 7.1.1 (2024-10-25)
+
+### Fixes
+
+- [**bug**] children: remove superfluous text ".LinkTitle" [#942](https://github.com/McShelby/hugo-theme-relearn/issues/942)
+
+---
+
+## 7.1.0 (2024-10-24)
+
+### Enhancements
+
+- [**feature**][**change**] children: use LinkTitle instead of Title [#939](https://github.com/McShelby/hugo-theme-relearn/issues/939)
+- [**feature**][**change**] menu: support nested Hugo menus [#423](https://github.com/McShelby/hugo-theme-relearn/issues/423)
+- [**feature**] menu: support for external links [#148](https://github.com/McShelby/hugo-theme-relearn/issues/148)
+
+### Fixes
+
+- [**bug**] search: wrong searchindex URL with multilang per server config [#940](https://github.com/McShelby/hugo-theme-relearn/issues/940)
+
+---
+
+## 7.0.1 (2024-10-15)
+
+### Fixes
+
+- [**bug**] search: search page not generated with renderer.unsafe [#929](https://github.com/McShelby/hugo-theme-relearn/issues/929)
+
+---
+
+## 7.0.0 (2024-10-13)
+
+### Enhancements
+
+- [**feature**][**change**] logo: move Relearn logo to docs [#924](https://github.com/McShelby/hugo-theme-relearn/issues/924)
+- [**feature**][**change**] math: adhere to Hugo's default config params [#923](https://github.com/McShelby/hugo-theme-relearn/issues/923)
+- [**feature**][**change**] theme: replace font [#922](https://github.com/McShelby/hugo-theme-relearn/issues/922)
+- [**feature**][**breaking**] theme: reduce build time [#685](https://github.com/McShelby/hugo-theme-relearn/issues/685)
+
+### Fixes
+
+- [**bug**] theme: remove duplicate path warning [#926](https://github.com/McShelby/hugo-theme-relearn/issues/926)
+
+### Maintenance
+
+- [**task**] theme: remove author deprecation warning [#919](https://github.com/McShelby/hugo-theme-relearn/issues/919)
+- [**task**] theme: remove deprecation warning for usage of .Sites.First [#912](https://github.com/McShelby/hugo-theme-relearn/issues/912)
+- [**task**][**breaking**] theme: restructure code [#891](https://github.com/McShelby/hugo-theme-relearn/issues/891)
+- [**task**][**breaking**] search: improve generation of dedicated search page [#888](https://github.com/McShelby/hugo-theme-relearn/issues/888)
+- [**task**] theme: remove warning for usage of .Site.IsMultiLingual [#877](https://github.com/McShelby/hugo-theme-relearn/issues/877)
+- [**task**][**breaking**] roadmap: upcoming major changes for 7.0.0 [#715](https://github.com/McShelby/hugo-theme-relearn/issues/715)
+
+---
+
+## 6.4.1 (2024-10-11)
+
+### Fixes
+
+- [**bug**] highlight: remove additional newlines from code if copied from cursor selection [#925](https://github.com/McShelby/hugo-theme-relearn/issues/925)
+
+---
+
+## 6.4.0 (2024-09-12)
 
 ### Enhancements
 
@@ -23,8 +750,6 @@
 ---
 
 ## 6.3.0 (2024-09-03)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#630)
 
 ### Enhancements
 
@@ -47,8 +772,6 @@
 
 ## 6.2.0 (2024-08-26)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#620)
-
 ### Enhancements
 
 - [**feature**][**change**] anchor: add option to scroll into view [#886](https://github.com/McShelby/hugo-theme-relearn/issues/886)
@@ -66,8 +789,6 @@
 
 ## 6.1.1 (2024-08-02)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#610)
-
 ### Fixes
 
 - [**bug**] link: link resolving stopped working in certain configurations [#882](https://github.com/McShelby/hugo-theme-relearn/issues/882)
@@ -75,8 +796,6 @@
 ---
 
 ## 6.1.0 (2024-08-02)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#610)
 
 ### Enhancements
 
@@ -103,14 +822,12 @@
 - [**task**] theme: remove special cases for LanguageCode [#861](https://github.com/McShelby/hugo-theme-relearn/issues/861)
 - [**task**] link: adjust to Hugo's build-in code [#858](https://github.com/McShelby/hugo-theme-relearn/issues/858)
 - [**task**] image: adjust to Hugo's build-in code [#857](https://github.com/McShelby/hugo-theme-relearn/issues/857)
-- [**task**] opengraph: sync to Hugo’s implementation [#856](https://github.com/McShelby/hugo-theme-relearn/issues/856)
+- [**task**] opengraph: sync to Hugo's implementation [#856](https://github.com/McShelby/hugo-theme-relearn/issues/856)
 - [**task**] i18n: improve file naming [#848](https://github.com/McShelby/hugo-theme-relearn/issues/848)
 
 ---
 
 ## 6.0.0 (2024-04-27)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#600)
 
 ### Enhancements
 
@@ -124,7 +841,7 @@
 
 ### Fixes
 
-- [**bug**] frontmatter: move frontmatter config for exampleSite out of root [#843](https://github.com/McShelby/hugo-theme-relearn/issues/843)
+- [**bug**] frontmatter: move frontmatter config for docs out of root [#843](https://github.com/McShelby/hugo-theme-relearn/issues/843)
 - [**bug**] images: color outline using primary color [#838](https://github.com/McShelby/hugo-theme-relearn/issues/838)
 - [**bug**][**breaking**] variant: avoid Hugo permission errors on build [#831](https://github.com/McShelby/hugo-theme-relearn/issues/831)
 - [**bug**] theme: unwanted paragraph break with AsciiDoc [#829](https://github.com/McShelby/hugo-theme-relearn/issues/829)
@@ -139,8 +856,6 @@
 ---
 
 ## 5.27.0 (2024-04-07)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5270)
 
 ### Enhancements
 
@@ -161,8 +876,6 @@
 
 ## 5.26.2 (2024-03-18)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5260)
-
 ### Enhancements
 
 - [**feature**] icons: use fixed width to ease layout [#812](https://github.com/McShelby/hugo-theme-relearn/issues/812)
@@ -176,8 +889,6 @@
 
 ## 5.26.1 (2024-03-17)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5260)
-
 ### Fixes
 
 - [**bug**] mermaid: show reset button after pan [#807](https://github.com/McShelby/hugo-theme-relearn/issues/807)
@@ -187,8 +898,6 @@
 ---
 
 ## 5.26.0 (2024-03-16)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5260)
 
 ### Enhancements
 
@@ -211,8 +920,6 @@
 
 ## 5.25.0 (2024-02-29)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5250)
-
 ### Enhancements
 
 - [**feature**][**change**] theme: print out GitInfo in page footer if configured [#786](https://github.com/McShelby/hugo-theme-relearn/issues/786)
@@ -226,8 +933,6 @@
 
 ## 5.24.3 (2024-02-28)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5240)
-
 ### Fixes
 
 - [**bug**] theme: avoid crash on 404 if author settings want to warn [#785](https://github.com/McShelby/hugo-theme-relearn/issues/785)
@@ -235,8 +940,6 @@
 ---
 
 ## 5.24.2 (2024-02-24)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5240)
 
 ### Enhancements
 
@@ -250,8 +953,6 @@
 
 ## 5.24.1 (2024-02-18)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5240)
-
 ### Enhancements
 
 - [**feature**] link: make resolution reporting configurable [#774](https://github.com/McShelby/hugo-theme-relearn/issues/774)
@@ -259,8 +960,6 @@
 ---
 
 ## 5.24.0 (2024-02-17)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5240)
 
 ### Enhancements
 
@@ -300,8 +999,6 @@
 
 ## 5.23.2 (2023-11-03)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5230)
-
 ### Enhancements
 
 - [**feature**] taxonomy: improve taxonomy page [#712](https://github.com/McShelby/hugo-theme-relearn/issues/712)
@@ -315,8 +1012,6 @@
 
 ## 5.23.1 (2023-10-30)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5230)
-
 ### Enhancements
 
 - [**feature**] taxonomy: improve term page [#705](https://github.com/McShelby/hugo-theme-relearn/issues/705)
@@ -329,8 +1024,6 @@
 ---
 
 ## 5.23.0 (2023-10-29)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5230)
 
 ### Enhancements
 
@@ -367,8 +1060,6 @@
 
 ## 5.22.1 (2023-10-02)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5220)
-
 ### Enhancements
 
 - [**feature**] i18n: add Swahili translation [#666](https://github.com/McShelby/hugo-theme-relearn/issues/666)
@@ -390,8 +1081,6 @@
 
 ## 5.22.0 (2023-09-26)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5220)
-
 ### Enhancements
 
 - [**feature**] mermaid: add pan&zoom reset [#651](https://github.com/McShelby/hugo-theme-relearn/issues/651)
@@ -411,8 +1100,6 @@
 
 ## 5.21.0 (2023-09-18)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5210)
-
 ### Enhancements
 
 - [**feature**] topbar: make buttons configurable [#639](https://github.com/McShelby/hugo-theme-relearn/issues/639)
@@ -431,8 +1118,6 @@
 ---
 
 ## 5.20.0 (2023-08-26)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5200)
 
 ### Enhancements
 
@@ -457,8 +1142,6 @@
 
 ## 5.19.0 (2023-08-12)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5190)
-
 ### Enhancements
 
 - [**feature**] highlight: add title parameter [#616](https://github.com/McShelby/hugo-theme-relearn/issues/616)
@@ -482,8 +1165,6 @@
 
 ## 5.18.0 (2023-07-27)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5180)
-
 ### Enhancements
 
 - [**feature**][**change**] shortcodes: add more deprecation warnings [#598](https://github.com/McShelby/hugo-theme-relearn/issues/598)
@@ -506,8 +1187,6 @@
 
 ## 5.17.1 (2023-06-22)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5170)
-
 ### Enhancements
 
 - [**feature**][**change**] highlight: make copy to clipboard appear on hover [#574](https://github.com/McShelby/hugo-theme-relearn/issues/574)
@@ -515,8 +1194,6 @@
 ---
 
 ## 5.17.0 (2023-06-22)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5170)
 
 ### Enhancements
 
@@ -532,8 +1209,6 @@
 
 ## 5.16.2 (2023-06-10)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5160)
-
 ### Enhancements
 
 - [**feature**] theme: revamp 404 page [#566](https://github.com/McShelby/hugo-theme-relearn/issues/566)
@@ -541,8 +1216,6 @@
 ---
 
 ## 5.16.1 (2023-06-09)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5160)
 
 ### Enhancements
 
@@ -556,8 +1229,6 @@
 ---
 
 ## 5.16.0 (2023-06-08)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5160)
 
 ### Enhancements
 
@@ -577,8 +1248,6 @@
 
 ## 5.15.2 (2023-05-29)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5150)
-
 ### Enhancements
 
 - [**feature**] taxonomy: add support for category default taxonomy [#541](https://github.com/McShelby/hugo-theme-relearn/issues/541)
@@ -591,8 +1260,6 @@
 
 ## 5.15.1 (2023-05-25)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5150)
-
 ### Fixes
 
 - [**bug**] shortcodes: intermediately use random ids instead of .Ordinal [#543](https://github.com/McShelby/hugo-theme-relearn/issues/543)
@@ -600,8 +1267,6 @@
 ---
 
 ## 5.15.0 (2023-05-25)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5150)
 
 ### Enhancements
 
@@ -623,8 +1288,6 @@
 
 ## 5.14.3 (2023-05-20)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5140)
-
 ### Fixes
 
 - [**bug**] tags: show taxonomy toc for standard installation [#533](https://github.com/McShelby/hugo-theme-relearn/issues/533)
@@ -632,8 +1295,6 @@
 ---
 
 ## 5.14.2 (2023-05-20)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5140)
 
 ### Fixes
 
@@ -643,14 +1304,11 @@
 
 ## 5.14.1 (2023-05-20)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5140)
 *No changelog for this release.*
 
 ---
 
 ## 5.14.0 (2023-05-19)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5140)
 
 ### Enhancements
 
@@ -669,17 +1327,13 @@
 
 ## 5.13.2 (2023-05-17)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5130)
-
 ### Fixes
 
-- [**bug**] print: enable print for pages with _build options [#522](https://github.com/McShelby/hugo-theme-relearn/issues/522)
+- [**bug**] print: enable print for pages with build options [#522](https://github.com/McShelby/hugo-theme-relearn/issues/522)
 
 ---
 
 ## 5.13.1 (2023-05-16)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5130)
 
 ### Fixes
 
@@ -688,8 +1342,6 @@
 ---
 
 ## 5.13.0 (2023-05-14)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5130)
 
 ### Enhancements
 
@@ -702,8 +1354,6 @@
 ---
 
 ## 5.12.6 (2023-05-04)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
 
 ### Enhancements
 
@@ -719,8 +1369,6 @@
 
 ## 5.12.5 (2023-03-28)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
-
 ### Fixes
 
 - [**bug**] expand: not properly exanded when used in bullet point list [#508](https://github.com/McShelby/hugo-theme-relearn/issues/508)
@@ -729,8 +1377,6 @@
 
 ## 5.12.4 (2023-03-24)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
-
 ### Fixes
 
 - [**bug**] theme: disableExplicitIndexURLs param is not working as expected [#505](https://github.com/McShelby/hugo-theme-relearn/issues/505)
@@ -738,8 +1384,6 @@
 ---
 
 ## 5.12.3 (2023-03-14)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
 
 ### Fixes
 
@@ -750,8 +1394,6 @@
 
 ## 5.12.2 (2023-03-03)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
-
 ### Fixes
 
 - [**bug**] menu: fix state for alwaysopen=false + collapsibleMenu=false [#498](https://github.com/McShelby/hugo-theme-relearn/issues/498)
@@ -759,8 +1401,6 @@
 ---
 
 ## 5.12.1 (2023-02-26)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
 
 ### Enhancements
 
@@ -773,8 +1413,6 @@
 ---
 
 ## 5.12.0 (2023-02-24)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5120)
 
 ### Enhancements
 
@@ -801,8 +1439,6 @@
 
 ## 5.11.2 (2023-02-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5110)
-
 ### Fixes
 
 - [**bug**] tabs: nested tabs content is not displayed [#468](https://github.com/McShelby/hugo-theme-relearn/issues/468)
@@ -811,8 +1447,6 @@
 
 ## 5.11.1 (2023-02-06)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5110)
-
 ### Fixes
 
 - [**bug**] variant: include missing `theme-auto.css` in distribution [#467](https://github.com/McShelby/hugo-theme-relearn/issues/467)
@@ -820,8 +1454,6 @@
 ---
 
 ## 5.11.0 (2023-02-05)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5110)
 
 ### Enhancements
 
@@ -850,8 +1482,6 @@
 
 ## 5.10.2 (2023-01-25)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5100)
-
 ### Fixes
 
 - [**bug**] nav: fix breadcrumb for huge installations [#446](https://github.com/McShelby/hugo-theme-relearn/issues/446)
@@ -860,8 +1490,6 @@
 
 ## 5.10.1 (2023-01-25)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5100)
-
 ### Fixes
 
 - [**bug**] print: fix image links with relative path [#444](https://github.com/McShelby/hugo-theme-relearn/issues/444)
@@ -869,8 +1497,6 @@
 ---
 
 ## 5.10.0 (2023-01-25)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#5100)
 
 ### Enhancements
 
@@ -887,8 +1513,6 @@
 
 ## 5.9.4 (2023-01-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#590)
-
 ### Fixes
 
 - [**bug**] variant: fix search icon and text color [#437](https://github.com/McShelby/hugo-theme-relearn/issues/437)
@@ -896,8 +1520,6 @@
 ---
 
 ## 5.9.3 (2023-01-22)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#590)
 
 ### Fixes
 
@@ -912,8 +1534,6 @@
 
 ## 5.9.2 (2022-12-30)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#590)
-
 ### Fixes
 
 - [**bug**] search: apply dependency scripts for Hindi and Japanese [#427](https://github.com/McShelby/hugo-theme-relearn/issues/427)
@@ -922,8 +1542,6 @@
 
 ## 5.9.1 (2022-12-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#590)
-
 ### Enhancements
 
 - [**feature**] theme: make external link target configurable [#426](https://github.com/McShelby/hugo-theme-relearn/issues/426)
@@ -931,8 +1549,6 @@
 ---
 
 ## 5.9.0 (2022-12-23)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#590)
 
 ### Enhancements
 
@@ -947,8 +1563,6 @@
 
 ## 5.8.1 (2022-12-11)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#580)
-
 ### Fixes
 
 - [**bug**] theme: fix alias for home page if defaultContentLanguageInSubdir=true [#414](https://github.com/McShelby/hugo-theme-relearn/issues/414)
@@ -956,8 +1570,6 @@
 ---
 
 ## 5.8.0 (2022-12-08)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#580)
 
 ### Enhancements
 
@@ -973,8 +1585,6 @@
 ---
 
 ## 5.7.0 (2022-11-29)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#570)
 
 ### Enhancements
 
@@ -994,8 +1604,6 @@
 
 ## 5.6.6 (2022-11-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
-
 ### Enhancements
 
 - [**feature**] search: make build and js forgiving against config errors [#400](https://github.com/McShelby/hugo-theme-relearn/issues/400)
@@ -1009,8 +1617,6 @@
 
 ## 5.6.5 (2022-11-19)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
-
 ### Fixes
 
 - [**bug**] menu: relax usage of background color [#399](https://github.com/McShelby/hugo-theme-relearn/issues/399)
@@ -1018,8 +1624,6 @@
 ---
 
 ## 5.6.4 (2022-11-19)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
 
 ### Fixes
 
@@ -1029,8 +1633,6 @@
 
 ## 5.6.3 (2022-11-19)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
-
 ### Fixes
 
 - [**bug**] theme: be compatible with Hugo >= 0.95.0 [#397](https://github.com/McShelby/hugo-theme-relearn/issues/397)
@@ -1038,8 +1640,6 @@
 ---
 
 ## 5.6.2 (2022-11-19)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
 
 ### Fixes
 
@@ -1049,8 +1649,6 @@
 
 ## 5.6.1 (2022-11-19)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
-
 ### Fixes
 
 - [**bug**] theme: fix image distortion [#395](https://github.com/McShelby/hugo-theme-relearn/issues/395)
@@ -1058,8 +1656,6 @@
 ---
 
 ## 5.6.0 (2022-11-18)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#560)
 
 ### Enhancements
 
@@ -1087,8 +1683,6 @@
 
 ## 5.5.3 (2022-11-10)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#550)
-
 ### Fixes
 
 - [**bug**] tags: fix non-latin tag display on pages [#378](https://github.com/McShelby/hugo-theme-relearn/issues/378)
@@ -1096,8 +1690,6 @@
 ---
 
 ## 5.5.2 (2022-11-08)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#550)
 
 ### Fixes
 
@@ -1108,8 +1700,6 @@
 
 ## 5.5.1 (2022-11-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#550)
-
 ### Fixes
 
 - [**bug**] theme: fix overflowing issue with anchors and tooltips [#364](https://github.com/McShelby/hugo-theme-relearn/issues/364)
@@ -1117,8 +1707,6 @@
 ---
 
 ## 5.5.0 (2022-11-06)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#550)
 
 ### Enhancements
 
@@ -1133,8 +1721,6 @@
 
 ## 5.4.3 (2022-11-05)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#540)
-
 ### Enhancements
 
 - [**feature**] history: refactor for a11y [#341](https://github.com/McShelby/hugo-theme-relearn/issues/341)
@@ -1147,8 +1733,6 @@
 
 ## 5.4.2 (2022-11-05)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#540)
-
 ### Maintenance
 
 - [**task**] build: change set-output to env vars [#348](https://github.com/McShelby/hugo-theme-relearn/issues/348)
@@ -1157,8 +1741,6 @@
 
 ## 5.4.1 (2022-11-05)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#540)
-
 ### Fixes
 
 - [**bug**] mermaid: fix Gantt chart width [#365](https://github.com/McShelby/hugo-theme-relearn/issues/365)
@@ -1166,8 +1748,6 @@
 ---
 
 ## 5.4.0 (2022-11-01)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#540)
 
 ### Enhancements
 
@@ -1182,8 +1762,6 @@
 
 ## 5.3.3 (2022-10-09)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#530)
-
 ### Fixes
 
 - [**bug**] archetypes: fix frontmatter on home.md template [#346](https://github.com/McShelby/hugo-theme-relearn/issues/346)
@@ -1191,8 +1769,6 @@
 ---
 
 ## 5.3.2 (2022-10-08)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#530)
 
 ### Fixes
 
@@ -1202,8 +1778,6 @@
 
 ## 5.3.1 (2022-10-08)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#530)
-
 ### Enhancements
 
 - [**feature**] i18n: update Spanish translation [#343](https://github.com/McShelby/hugo-theme-relearn/issues/343)
@@ -1212,8 +1786,6 @@
 ---
 
 ## 5.3.0 (2022-10-07)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#530)
 
 ### Enhancements
 
@@ -1233,8 +1805,6 @@
 
 ## 5.2.4 (2022-10-02)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#520)
-
 ### Fixes
 
 - [**bug**] theme: remove HTML5 validator errors [#329](https://github.com/McShelby/hugo-theme-relearn/issues/329)
@@ -1242,8 +1812,6 @@
 ---
 
 ## 5.2.3 (2022-09-12)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#520)
 
 ### Fixes
 
@@ -1253,8 +1821,6 @@
 
 ## 5.2.2 (2022-08-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#520)
-
 ### Fixes
 
 - [**bug**] print: fix urls for uglyURLs=true [#322](https://github.com/McShelby/hugo-theme-relearn/issues/322)
@@ -1262,8 +1828,6 @@
 ---
 
 ## 5.2.1 (2022-08-05)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#520)
 
 ### Enhancements
 
@@ -1281,8 +1845,6 @@
 
 ## 5.2.0 (2022-08-03)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#520)
-
 ### Enhancements
 
 - [**feature**][**change**] menu: expand collapsed menus if search term is found in submenus [#312](https://github.com/McShelby/hugo-theme-relearn/issues/312)
@@ -1296,8 +1858,6 @@
 
 ## 5.1.2 (2022-07-18)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#510)
-
 ### Fixes
 
 - [**bug**] print: reset mermaid theme to light [#313](https://github.com/McShelby/hugo-theme-relearn/issues/313)
@@ -1307,8 +1867,6 @@
 
 ## 5.1.1 (2022-07-15)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#510)
-
 ### Fixes
 
 - [**bug**] tags: don't count tags if page is hidden [#310](https://github.com/McShelby/hugo-theme-relearn/issues/310)
@@ -1316,8 +1874,6 @@
 ---
 
 ## 5.1.0 (2022-07-15)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#510)
 
 ### Enhancements
 
@@ -1328,8 +1884,6 @@
 
 ## 5.0.3 (2022-07-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#500)
-
 ### Fixes
 
 - [**bug**] ie11: no styles after rework of archetypes [#306](https://github.com/McShelby/hugo-theme-relearn/issues/306)
@@ -1337,8 +1891,6 @@
 ---
 
 ## 5.0.2 (2022-07-07)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#500)
 
 ### Fixes
 
@@ -1348,8 +1900,6 @@
 
 ## 5.0.1 (2022-07-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#500)
-
 ### Enhancements
 
 - [**feature**][**breaking**] theme: optimize loading of js and css [#303](https://github.com/McShelby/hugo-theme-relearn/issues/303)
@@ -1357,8 +1907,6 @@
 ---
 
 ## 5.0.0 (2022-07-05)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#500)
 
 ### Enhancements
 
@@ -1374,7 +1922,7 @@
 
 ### Fixes
 
-- [**bug**] favicon: fix URL if site resides in subfolder [#302](https://github.com/McShelby/hugo-theme-relearn/issues/302)
+- [**bug**] favicon: fix URL if site resides in subdirectory [#302](https://github.com/McShelby/hugo-theme-relearn/issues/302)
 - [**bug**] code: show copy-to-clipboard marker for blocklevel code [#298](https://github.com/McShelby/hugo-theme-relearn/issues/298)
 - [**bug**] menu: make active expander visible on hover [#297](https://github.com/McShelby/hugo-theme-relearn/issues/297)
 - [**bug**] print: disable arrow navigation [#294](https://github.com/McShelby/hugo-theme-relearn/issues/294)
@@ -1391,8 +1939,6 @@
 
 ## 4.2.5 (2022-06-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#420)
-
 ### Fixes
 
 - [**bug**] swagger: javascript code does not load in documentation [#285](https://github.com/McShelby/hugo-theme-relearn/issues/285)
@@ -1403,8 +1949,6 @@
 
 ## 4.2.4 (2022-06-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#420)
-
 ### Fixes
 
 - [**bug**] theme: fix url for logo and home button [#282](https://github.com/McShelby/hugo-theme-relearn/issues/282)
@@ -1412,8 +1956,6 @@
 ---
 
 ## 4.2.3 (2022-06-23)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#420)
 
 ### Fixes
 
@@ -1423,21 +1965,17 @@
 
 ## 4.2.2 (2022-06-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#420)
 *No changelog for this release.*
 
 ---
 
 ## 4.2.1 (2022-06-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#420)
 *No changelog for this release.*
 
 ---
 
 ## 4.2.0 (2022-06-23)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#420)
 
 ### Enhancements
 
@@ -1454,8 +1992,6 @@
 
 ## 4.1.1 (2022-06-18)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#410)
-
 ### Fixes
 
 - [**bug**] notice: fix layout when content starts with heading [#275](https://github.com/McShelby/hugo-theme-relearn/issues/275)
@@ -1463,8 +1999,6 @@
 ---
 
 ## 4.1.0 (2022-06-12)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#410)
 
 ### Enhancements
 
@@ -1474,8 +2008,6 @@
 
 ## 4.0.5 (2022-06-12)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#400)
-
 ### Fixes
 
 - [**bug**] i18n: Vietnamese language with wrong lang code [#270](https://github.com/McShelby/hugo-theme-relearn/issues/270)
@@ -1484,8 +2016,6 @@
 ---
 
 ## 4.0.4 (2022-06-07)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#400)
 
 ### Enhancements
 
@@ -1506,8 +2036,6 @@
 
 ## 4.0.3 (2022-06-05)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#400)
-
 ### Enhancements
 
 - [**feature**] toc: add scrollbar [#262](https://github.com/McShelby/hugo-theme-relearn/issues/262)
@@ -1515,8 +2043,6 @@
 ---
 
 ## 4.0.2 (2022-06-05)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#400)
 
 ### Fixes
 
@@ -1526,14 +2052,11 @@
 
 ## 4.0.1 (2022-06-05)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#400)
 *No changelog for this release.*
 
 ---
 
 ## 4.0.0 (2022-06-05)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#400)
 
 ### Enhancements
 
@@ -1560,8 +2083,6 @@
 
 ## 3.4.1 (2022-04-03)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#340)
-
 ### Fixes
 
 - [**bug**] theme: fix IE11 incompatibilities [#234](https://github.com/McShelby/hugo-theme-relearn/issues/234)
@@ -1569,8 +2090,6 @@
 ---
 
 ## 3.4.0 (2022-04-03)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#340)
 
 ### Enhancements
 
@@ -1587,8 +2106,6 @@
 
 ## 3.3.0 (2022-03-28)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#330)
-
 ### Enhancements
 
 - [**feature**] theme: add CSS font variables [#227](https://github.com/McShelby/hugo-theme-relearn/issues/227)
@@ -1602,8 +2119,6 @@
 
 ## 3.2.1 (2022-03-25)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#320)
-
 ### Fixes
 
 - [**bug**] print: fix minor inconsistencies [#225](https://github.com/McShelby/hugo-theme-relearn/issues/225)
@@ -1613,8 +2128,6 @@
 ---
 
 ## 3.2.0 (2022-03-19)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#320)
 
 ### Enhancements
 
@@ -1629,8 +2142,6 @@
 
 ## 3.1.1 (2022-03-16)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#310)
-
 ### Enhancements
 
 - [**feature**] i18n: add Korean translation [#217](https://github.com/McShelby/hugo-theme-relearn/issues/217)
@@ -1638,8 +2149,6 @@
 ---
 
 ## 3.1.0 (2022-03-15)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#310)
 
 ### Enhancements
 
@@ -1655,8 +2164,6 @@
 ---
 
 ## 3.0.4 (2022-02-24)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#300)
 
 ### Enhancements
 
@@ -1675,8 +2182,6 @@
 
 ## 3.0.3 (2022-02-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#300)
-
 ### Enhancements
 
 - [**feature**] tags: show tag count in taxonomy list [#195](https://github.com/McShelby/hugo-theme-relearn/issues/195)
@@ -1691,8 +2196,6 @@
 
 ## 3.0.2 (2022-02-23)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#300)
-
 ### Enhancements
 
 - [**feature**] tags: sort by name [#193](https://github.com/McShelby/hugo-theme-relearn/issues/193)
@@ -1700,8 +2203,6 @@
 ---
 
 ## 3.0.1 (2022-02-23)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#300)
 
 ### Enhancements
 
@@ -1714,8 +2215,6 @@
 ---
 
 ## 3.0.0 (2022-02-22)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#300)
 
 ### Enhancements
 
@@ -1741,8 +2240,6 @@
 
 ## 2.9.6 (2022-02-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
-
 ### Fixes
 
 - [**bug**] menu: remove debug output [#171](https://github.com/McShelby/hugo-theme-relearn/issues/171)
@@ -1750,8 +2247,6 @@
 ---
 
 ## 2.9.5 (2022-02-07)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
 
 ### Fixes
 
@@ -1761,17 +2256,13 @@
 
 ## 2.9.4 (2022-02-06)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
-
 ### Fixes
 
-- [**bug**] exampleSite: fix links in official documentation [#168](https://github.com/McShelby/hugo-theme-relearn/issues/168)
+- [**bug**] docs: fix links in official documentation [#168](https://github.com/McShelby/hugo-theme-relearn/issues/168)
 
 ---
 
 ## 2.9.3 (2022-02-06)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
 
 ### Fixes
 
@@ -1780,8 +2271,6 @@
 ---
 
 ## 2.9.2 (2021-11-26)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
 
 ### Enhancements
 
@@ -1795,8 +2284,6 @@
 
 ## 2.9.1 (2021-11-22)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
-
 ### Fixes
 
 - [**bug**] menu: fix significantly low performance for collecting of meta info [#157](https://github.com/McShelby/hugo-theme-relearn/issues/157)
@@ -1804,8 +2291,6 @@
 ---
 
 ## 2.9.0 (2021-11-19)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#290)
 
 ### Fixes
 
@@ -1820,8 +2305,6 @@
 
 ## 2.8.3 (2021-11-09)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#280)
-
 ### Fixes
 
 - [**bug**] mermaid: let zoom reset to initial size [#145](https://github.com/McShelby/hugo-theme-relearn/issues/145)
@@ -1831,8 +2314,6 @@
 
 ## 2.8.2 (2021-11-08)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#280)
-
 ### Fixes
 
 - [**bug**] mermaid: always load javascript to avoid break if code fences are used [#142](https://github.com/McShelby/hugo-theme-relearn/issues/142)
@@ -1841,8 +2322,6 @@
 
 ## 2.8.1 (2021-11-04)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#280)
-
 ### Fixes
 
 - [**bug**] search: don't break JS in multilang setup if search is disabled [#140](https://github.com/McShelby/hugo-theme-relearn/issues/140)
@@ -1850,8 +2329,6 @@
 ---
 
 ## 2.8.0 (2021-11-03)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#280)
 
 ### Enhancements
 
@@ -1872,8 +2349,6 @@
 
 ## 2.7.0 (2021-10-24)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#270)
-
 ### Enhancements
 
 - [**feature**] notice: support custom titles [#124](https://github.com/McShelby/hugo-theme-relearn/issues/124)
@@ -1881,8 +2356,6 @@
 ---
 
 ## 2.6.0 (2021-10-21)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#260)
 
 ### Fixes
 
@@ -1892,8 +2365,6 @@
 
 ## 2.5.1 (2021-10-12)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#250)
-
 ### Fixes
 
 - [**bug**] security: fix XSS for malicious image URLs [#117](https://github.com/McShelby/hugo-theme-relearn/issues/117)
@@ -1901,8 +2372,6 @@
 ---
 
 ## 2.5.0 (2021-10-08)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#250)
 
 ### Enhancements
 
@@ -1917,8 +2386,6 @@
 
 ## 2.4.1 (2021-10-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#240)
-
 ### Fixes
 
 - [**bug**] theme: remove runtime styles from print [#111](https://github.com/McShelby/hugo-theme-relearn/issues/111)
@@ -1927,15 +2394,12 @@
 
 ## 2.4.0 (2021-10-07)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#240)
-
 ### Enhancements
 
 - [**feature**] lang: add vietnamese translation [#109](https://github.com/McShelby/hugo-theme-relearn/issues/109)
 - [**feature**][**change**] theme: simplify stylesheet for color variants [#107](https://github.com/McShelby/hugo-theme-relearn/issues/107)
 - [**feature**] hidden pages: remove from RSS feed, JSON, taxonomy etc [#102](https://github.com/McShelby/hugo-theme-relearn/issues/102)
 - [**feature**] theme: announce alternative content in header [#101](https://github.com/McShelby/hugo-theme-relearn/issues/101)
-- [**feature**] menu: frontmatter option to change sort predicate [#98](https://github.com/McShelby/hugo-theme-relearn/issues/98)
 - [**feature**] menu: frontmatter option to change sort predicate [#98](https://github.com/McShelby/hugo-theme-relearn/issues/98)
 - [**feature**] menu: add default setting for menu expansion [#97](https://github.com/McShelby/hugo-theme-relearn/issues/97)
 - [**feature**] theme: improve print style [#93](https://github.com/McShelby/hugo-theme-relearn/issues/93)
@@ -1955,8 +2419,6 @@
 
 ## 2.3.2 (2021-09-20)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#230)
-
 ### Fixes
 
 - [**bug**] docs: rename history pirate translation [#91](https://github.com/McShelby/hugo-theme-relearn/issues/91)
@@ -1965,8 +2427,6 @@
 
 ## 2.3.1 (2021-09-20)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#230)
-
 ### Fixes
 
 - [**bug**] docs: rename english pirate translation to avoid crash on rendering [#90](https://github.com/McShelby/hugo-theme-relearn/issues/90)
@@ -1974,8 +2434,6 @@
 ---
 
 ## 2.3.0 (2021-09-13)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#230)
 
 ### Fixes
 
@@ -1989,8 +2447,6 @@
 ---
 
 ## 2.2.0 (2021-09-09)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#220)
 
 ### Enhancements
 
@@ -2007,8 +2463,6 @@
 ---
 
 ## 2.1.0 (2021-09-07)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#210)
 
 ### Enhancements
 
@@ -2027,8 +2481,6 @@
 ---
 
 ## 2.0.0 (2021-08-28)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#200)
 
 ### Enhancements
 
@@ -2057,13 +2509,11 @@
 
 ### Maintenance
 
-- [**task**] docs: include changelog in exampleSite [#33](https://github.com/McShelby/hugo-theme-relearn/issues/33)
+- [**task**] docs: include changelog [#33](https://github.com/McShelby/hugo-theme-relearn/issues/33)
 
 ---
 
 ## 1.2.0 (2021-07-26)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#120)
 
 ### Enhancements
 
@@ -2092,8 +2542,6 @@
 
 ## 1.1.1 (2021-07-04)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#110)
-
 ### Maintenance
 
 - [**task**] theme: prepare for new hugo theme registration [#13](https://github.com/McShelby/hugo-theme-relearn/issues/13)
@@ -2101,8 +2549,6 @@
 ---
 
 ## 1.1.0 (2021-07-02)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#110)
 
 ### Enhancements
 
@@ -2124,8 +2570,6 @@
 
 ## 1.0.1 (2021-07-01)
 
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#100)
-
 ### Maintenance
 
 - [**task**] Prepare for hugo showcase [#3](https://github.com/McShelby/hugo-theme-relearn/issues/3)
@@ -2133,8 +2577,6 @@
 ---
 
 ## 1.0.0 (2021-07-01)
-
-[What's new in this release](https://mcshelby.github.io/hugo-theme-relearn/basics/migration/#100)
 
 ### Maintenance
 

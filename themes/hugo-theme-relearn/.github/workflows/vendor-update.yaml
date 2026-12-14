@@ -1,0 +1,426 @@
+name: vendor-update
+
+# Announces updates of the vendored third-party components, and proposes them.
+#
+# The theme has no package manifest, so no dependency bot can see what it
+# vendors. The declaration in `docs/data/relearn/thirdparty.toml` can be seen,
+# and the `vendor` tool in hugo-theme-relearn-infra reads it: it finds each
+# component's releases and refreshes the vendored files from the one to update
+# to. This workflow runs it, once per update - a component, or the components
+# joined to it by `requires` or `extends`.
+#
+# Every update gets an issue, because the release notes are generated from
+# issues. One the tool can vendor also gets a pull request closing that issue;
+# the others are vendored by hand, and the issue says why.
+#
+# A pull request is rebuilt on the default branch whenever that moved on, as
+# the SBOM it commits is generated from the whole declaration: merging one
+# update leaves every other open one in conflict, which no merge can resolve.
+# So this also runs for each push changing the SBOM, and is started by a
+# release, whose commit changes it without starting any workflow.
+#
+# Opening that pull request with GITHUB_TOKEN needs the repository setting
+# "Allow GitHub Actions to create and approve pull requests" (Settings →
+# Actions → General → Workflow permissions); without it the issues are still
+# opened, and the pull request step fails.
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  push:
+    branches:
+      - main
+    paths:
+      - sbom.cdx.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs at once would both open an issue for the same update.
+concurrency: vendor-update
+
+jobs:
+  check:
+    name: Check for updates
+    # Updates are proposed against the default branch only. A dispatch on
+    # another branch would branch off it while proposing against main.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    outputs:
+      updates: ${{ steps.check.outputs.updates }}
+    steps:
+      - name: Checkout theme
+        uses: actions/checkout@v7
+        with:
+          path: theme
+
+      # Infra main, as at the release: its tooling is the one to vendor with.
+      - name: Checkout infra
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}-infra
+          ref: main
+          path: infra
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: infra/.nvmrc
+
+      # The browser Puppeteer's install script fetches is not needed here.
+      - name: Install
+        shell: bash
+        working-directory: infra
+        run: npm ci --ignore-scripts
+
+      # The token lets the release links go to GitHub rather than npm.
+      - name: Check
+        id: check
+        shell: bash
+        working-directory: infra
+        env:
+          RELEARN_THEME_DIR: ${{ github.workspace }}/theme
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo '```'
+            npm run vendor --silent
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Assigned first, so a failing check fails the step.
+          UPDATES=$(npm run vendor --silent -- --outdated)
+          echo "updates=$UPDATES" >> "$GITHUB_OUTPUT"
+
+  update:
+    name: ${{ matrix.update.title }}
+    needs: check
+    if: needs.check.outputs.updates != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      # To start test-execution, see the step that does.
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        update: ${{ fromJSON(needs.check.outputs.updates) }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      KEY: ${{ matrix.update.key }}
+      TITLE: ${{ matrix.update.title }}
+      PREFIX: ${{ matrix.update.prefix }}
+      MESSAGE: ${{ matrix.update.message }}
+      INTRO: ${{ matrix.update.intro }}
+      LINKS: ${{ toJSON(matrix.update.links) }}
+      BRANCH: ${{ matrix.update.branch }}
+      BRANCH_PREFIX: ${{ matrix.update.branchPrefix }}
+      NEXT: next/${{ matrix.update.branch }}
+    steps:
+      # A closed issue of exactly this title was declined, and this release is
+      # left alone; a newer one is announced again. An open issue announcing an
+      # older release is renamed, and the links of releases it does not name
+      # yet are appended - its body is never rewritten, so what was added by
+      # hand stays, and a release keeps the link it was announced with. Titles
+      # and links are matched as the tool writes them.
+      #
+      # The issue, and the pull request below, go to the next release: the open
+      # milestone of the lowest version. One that is already in an open
+      # milestone stays there; one whose milestone was released without it
+      # moves on to the next. Both are assigned as well, where they are not.
+      - name: Announce in an issue
+        id: issue
+        shell: bash
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          MILESTONES=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open&per_page=100" --jq '[.[].title]')
+          MILESTONE=$(jq -r '.[]' <<< "$MILESTONES" | sort -V | head -n 1)
+          echo "milestone=$MILESTONE" >> "$GITHUB_OUTPUT"
+          echo "milestones=$(jq -c . <<< "$MILESTONES")" >> "$GITHUB_OUTPUT"
+          jq -r '.[]' <<< "$LINKS" > "$RUNNER_TEMP/links.md"
+          ISSUES=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label task --limit 100 \
+            --search "in:title \"$PREFIX\"" --json number,title,state,body,milestone,assignees)
+          if jq -e '.[] | select(.state == "CLOSED" and .title == env.TITLE)' <<< "$ISSUES" > /dev/null; then
+            echo "declined=true" >> "$GITHUB_OUTPUT"
+            echo "Declined before: $TITLE"
+            exit 0
+          fi
+          OPEN=$(jq -c '[.[] | select(.state == "OPEN" and (.title | startswith(env.PREFIX)))] | first // empty' <<< "$ISSUES")
+          if [ -z "$OPEN" ]; then
+            { echo "$INTRO"; echo; cat "$RUNNER_TEMP/links.md"; } > "$RUNNER_TEMP/body.md"
+            URL=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" \
+              --label task --assignee "$OWNER" ${MILESTONE:+--milestone "$MILESTONE"})
+            NUMBER="${URL##*/}"
+            echo "Opened #$NUMBER"
+          else
+            NUMBER=$(jq -r '.number' <<< "$OPEN")
+            FILE=()
+            if jq -e '.assignees == []' <<< "$OPEN" > /dev/null; then
+              FILE+=(--add-assignee "$OWNER")
+            fi
+            if [ -n "$MILESTONE" ] && ! jq -e --argjson open "$MILESTONES" '.milestone.title as $t | $open | any(. == $t)' <<< "$OPEN" > /dev/null; then
+              FILE+=(--milestone "$MILESTONE")
+            fi
+            if [ ${#FILE[@]} -gt 0 ]; then
+              gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" "${FILE[@]}"
+              echo "Filed #$NUMBER"
+            fi
+            jq -r '.body' <<< "$OPEN" | tr -d '\r' > "$RUNNER_TEMP/body.md"
+            NEW=$(awk 'match($0, /^- \[[^]]*\]/) { name = substr($0, RSTART, RLENGTH) }
+              NR == FNR { if (RSTART) named[name]; next }
+              RSTART && !(name in named)' "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/links.md")
+            if [ -n "$NEW" ]; then
+              printf '%s\n' "$NEW" >> "$RUNNER_TEMP/body.md"
+            fi
+            if [ -n "$NEW" ] || [ "$(jq -r '.title' <<< "$OPEN")" != "$TITLE" ]; then
+              gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+              echo "Updated #$NUMBER"
+            fi
+          fi
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+
+      # An open pull request on this release's branch already proposes it, and
+      # is rebuilt if the default branch has moved on since - unless commits
+      # were added to it by hand, which a rebuild would drop. Those on the
+      # branches of older releases are closed once the new one is open, at the
+      # end. Pull requests from forks are none of these, whatever their branch
+      # is called.
+      - name: Look for pull requests
+        id: pulls
+        if: matrix.update.vendor && steps.issue.outputs.declined != 'true'
+        shell: bash
+        run: |
+          PULLS=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$GITHUB_REF_NAME" --state open --limit 100 \
+            --json number,headRefName,headRefOid,isCrossRepository --jq '[.[] | select(.isCrossRepository | not)]')
+          CURRENT=$(jq -r '.[] | select(.headRefName == env.BRANCH) | .number' <<< "$PULLS")
+          HEAD=$(jq -r '.[] | select(.headRefName == env.BRANCH) | .headRefOid' <<< "$PULLS")
+          OLD=$(jq -r '[.[] | select((.headRefName | startswith(env.BRANCH_PREFIX)) and .headRefName != env.BRANCH) | .number] | join(" ")' <<< "$PULLS")
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          echo "existing=$CURRENT" >> "$GITHUB_OUTPUT"
+          if [ -z "$CURRENT" ]; then
+            echo "propose=true" >> "$GITHUB_OUTPUT"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # How far the default branch moved on, and whether the pull request
+          # holds nothing but the workflow's own commit: its message, whichever
+          # issue it names, authored by the workflow and committed by GitHub. A
+          # commit amended by hand changes the committer, one edited on GitHub
+          # the author. Merges of the default branch into it bring nothing a
+          # rebuild would drop. Assigned first, so a failing call fails the
+          # step.
+          COMPARE=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$HEAD" \
+            --jq '{behind: .behind_by, own: ([.commits[] | select(.parents | length == 1)
+              | [(.commit.message | sub(" #[0-9]+$"; "")), .author.login, .committer.login]]
+              == [[env.MESSAGE, "github-actions[bot]", "web-flow"]])}')
+          if [ "$(jq -r '.behind' <<< "$COMPARE")" = 0 ]; then
+            echo "Already proposed in #$CURRENT"
+          elif [ "$(jq -r '.own' <<< "$COMPARE")" != true ]; then
+            echo "::warning::#$CURRENT holds commits added by hand and is left as it is"
+          else
+            echo "Rebuilding #$CURRENT"
+            echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+            echo "head=$HEAD" >> "$GITHUB_OUTPUT"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Filed like its issue, whether it is rebuilt or not.
+      - name: File the pull request
+        if: steps.pulls.outputs.existing != ''
+        shell: bash
+        env:
+          EXISTING: ${{ steps.pulls.outputs.existing }}
+          MILESTONE: ${{ steps.issue.outputs.milestone }}
+          MILESTONES: ${{ steps.issue.outputs.milestones }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          PULL=$(gh pr view "$EXISTING" --repo "$GITHUB_REPOSITORY" --json assignees,labels,milestone)
+          FILE=()
+          if jq -e '.assignees == []' <<< "$PULL" > /dev/null; then
+            FILE+=(--add-assignee "$OWNER")
+          fi
+          if ! jq -e 'any(.labels[]; .name == "task")' <<< "$PULL" > /dev/null; then
+            FILE+=(--add-label task)
+          fi
+          if [ -n "$MILESTONE" ] && ! jq -e --argjson open "$MILESTONES" '.milestone.title as $t | $open | any(. == $t)' <<< "$PULL" > /dev/null; then
+            FILE+=(--milestone "$MILESTONE")
+          fi
+          if [ ${#FILE[@]} -gt 0 ]; then
+            gh pr edit "$EXISTING" --repo "$GITHUB_REPOSITORY" "${FILE[@]}"
+            echo "Filed #$EXISTING"
+          fi
+
+      - name: Checkout theme
+        if: steps.pulls.outputs.build == 'true'
+        uses: actions/checkout@v7
+
+      - name: Checkout infra
+        if: steps.pulls.outputs.build == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}-infra
+          ref: main
+          path: infra
+
+      # The commit step collects what to commit from `git status`, which would
+      # otherwise list the infra checkout nested in the theme's.
+      - name: Hide infra from git
+        if: steps.pulls.outputs.build == 'true'
+        shell: bash
+        run: echo '/infra/' >> .git/info/exclude
+
+      - name: Setup node
+        if: steps.pulls.outputs.build == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: infra/.nvmrc
+
+      - name: Install
+        if: steps.pulls.outputs.build == 'true'
+        shell: bash
+        working-directory: infra
+        run: npm ci --ignore-scripts
+
+      - name: Vendor
+        if: steps.pulls.outputs.build == 'true'
+        shell: bash
+        working-directory: infra
+        env:
+          RELEARN_THEME_DIR: ${{ github.workspace }}
+        run: |
+          npm run vendor --silent -- "$KEY"
+          npm run sbom:update --silent
+
+      # The update is committed on a branch of its own first, so a run failing
+      # on the way leaves the branch of an open pull request as it was. A
+      # branch left over from such a run is reused.
+      - name: Create branch
+        if: steps.pulls.outputs.build == 'true'
+        shell: bash
+        run: |
+          if ! gh api --silent --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/heads/$NEXT" -f "sha=$GITHUB_SHA" 2> /dev/null; then
+            gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$NEXT" -f "sha=$GITHUB_SHA" -F force=true
+          fi
+
+      # Through the API rather than `git push`, so GitHub signs the commit.
+      - name: Commit
+        if: steps.pulls.outputs.build == 'true'
+        uses: planetscale/ghcommit-action@v0.2.22
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Quoted: unquoted, YAML would read ` #` as the start of a comment.
+          commit_message: '${{ matrix.update.message }} #${{ steps.issue.outputs.number }}'
+          repo: ${{ github.repository }}
+          branch: ${{ env.NEXT }}
+          file_pattern: '*'
+
+      # The branch of the pull request takes the finished commit in one step.
+      # A vendoring that changed nothing committed nothing, and the branch
+      # would land on the default branch's own commit - which GitHub takes for
+      # the pull request having been merged.
+      #
+      # A pull request merged or closed while it was rebuilt is left as it is,
+      # and so is one whose branch took commits by hand meanwhile: the push
+      # moves the branch only if it still holds the commit it was looked at
+      # with, which the server checks as it moves it. The commit pushed is the
+      # one GitHub signed.
+      - name: Move branch
+        id: move
+        if: steps.pulls.outputs.build == 'true'
+        shell: bash
+        env:
+          CURRENT: ${{ steps.pulls.outputs.current }}
+          HEAD: ${{ steps.pulls.outputs.head }}
+        run: |
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$NEXT" --jq '.object.sha')
+          if [ "$SHA" = "$GITHUB_SHA" ]; then
+            echo "::error::Vendoring changed nothing"
+            exit 1
+          fi
+          if [ -z "$CURRENT" ]; then
+            if ! gh api --silent --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/heads/$BRANCH" -f "sha=$SHA" 2> /dev/null; then
+              gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" -f "sha=$SHA" -F force=true
+            fi
+          else
+            STATE=$(gh pr view "$CURRENT" --repo "$GITHUB_REPOSITORY" --json state --jq '.state')
+            if [ "$STATE" != OPEN ]; then
+              echo "::warning::#$CURRENT was ${STATE,,} while it was rebuilt and is left as it is"
+              exit 0
+            fi
+            git fetch --quiet --no-tags origin "refs/heads/$NEXT"
+            if ! git push --quiet --force-with-lease="refs/heads/$BRANCH:$HEAD" origin "$SHA:refs/heads/$BRANCH"; then
+              NOW=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" --jq '.object.sha')
+              if [ "$NOW" = "$HEAD" ]; then
+                exit 1
+              fi
+              echo "::warning::$BRANCH changed while it was rebuilt and is left as it is"
+              exit 0
+            fi
+          fi
+          echo "moved=true" >> "$GITHUB_OUTPUT"
+
+      # Titled as the commit, so a squash merge keeps the message whichever
+      # default the repository sets for it.
+      - name: Open pull request
+        id: pull
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        env:
+          NUMBER: ${{ steps.issue.outputs.number }}
+          MILESTONE: ${{ steps.issue.outputs.milestone }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          URL=$(gh pr create --repo "$GITHUB_REPOSITORY" --base "$GITHUB_REF_NAME" --head "$BRANCH" \
+            --title "$MESSAGE #$NUMBER" --body "Closes #$NUMBER" \
+            --label task --assignee "$OWNER" ${MILESTONE:+--milestone "$MILESTONE"})
+          echo "number=${URL##*/}" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN starts no workflow, so test-execution
+      # would never see this branch. A dispatch is the exception GitHub makes,
+      # and its result shows on the pull request because the check is attached
+      # to the commit.
+      - name: Run the test suite
+        if: steps.move.outputs.moved == 'true'
+        shell: bash
+        run: gh workflow run test-execution.yaml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+
+      # Whether the run got that far or not.
+      - name: Remove the update's own branch
+        if: always() && steps.pulls.outputs.build == 'true'
+        shell: bash
+        run: gh api --silent --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$NEXT" 2> /dev/null || true
+
+      # A pull request that could not be rebuilt says so, as it is still in
+      # conflict; the run itself fails as well. Said once for each state of the
+      # pull request, that is since its last commit.
+      - name: Report on the pull request
+        if: failure() && steps.pulls.outputs.current != '' && steps.move.outcome != 'success'
+        shell: bash
+        env:
+          CURRENT: ${{ steps.pulls.outputs.current }}
+        run: |
+          SAID=$(gh pr view "$CURRENT" --repo "$GITHUB_REPOSITORY" --json comments,commits \
+            --jq '.commits[-1].committedDate as $since | any(.comments[]; (.body | startswith("Could not be rebuilt ")) and .createdAt > $since)')
+          if [ "$SAID" = true ]; then
+            exit 0
+          fi
+          gh pr comment "$CURRENT" --repo "$GITHUB_REPOSITORY" \
+            --body "Could not be rebuilt on $GITHUB_SHA, see $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+
+      # Closing an unmerged pull request leaves the issue open, which the new
+      # one closes instead. The branch goes; the closed pull request keeps its
+      # commits.
+      - name: Close superseded pull requests
+        if: steps.pulls.outputs.propose == 'true' && steps.pulls.outputs.old != ''
+        shell: bash
+        env:
+          OLD: ${{ steps.pulls.outputs.old }}
+          NEW: ${{ steps.pull.outputs.number }}
+        run: |
+          for n in $OLD; do
+            gh pr edit "$n" --repo "$GITHUB_REPOSITORY" --add-label wontchange
+            gh pr close "$n" --repo "$GITHUB_REPOSITORY" --comment "Superseded by #$NEW." --delete-branch
+          done

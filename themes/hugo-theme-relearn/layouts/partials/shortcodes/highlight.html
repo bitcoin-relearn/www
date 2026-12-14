@@ -1,7 +1,8 @@
 {{- $page := .page }}
 {{- if and (not $page) .context }}
   {{- $page = .context }}
-  {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'highlight' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/basics/migration#5180" $page.File.Filename }}
+  {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
+  {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'highlight' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/5/#5-18-0" $filepath }}
 {{- end }}
 {{- $attributes := dict }}
 {{- $otherAttributes := dict }}
@@ -84,20 +85,28 @@
 
 {{- /* enrich attributes */}}
 {{- $attributes = merge $attributes (dict "class" (delimit (append (index $attributes "class" | default slice) "highlight" slice) " ")) }}
-{{- if $wrap }}
-  {{- $attributes = merge $options (dict "class" (delimit (append (index $attributes "class" | default slice) "wrap-code" slice) " ")) }}
+{{- if not $hl_inline }}
+  {{- $attributes = merge $attributes (dict "class" (delimit (append (index $attributes "class" | default slice) "actionbar-wrapper" slice) " ")) }}
+  {{- if $wrap }}
+    {{- $attributes = merge $attributes (dict "class" (delimit (append (index $attributes "class" | default slice) "wrap-code" slice) " ")) }}
+  {{- end }}
 {{- end }}
+{{- $attributes = merge $attributes (dict "dir" (delimit (append (index $attributes "dir" | default slice) "auto" slice) " ")) }}
 
 {{- /* print da shtuff */}}
 {{- $div := slice }}
 {{- range $k, $v := $attributes }}
   {{- if $v }}
-    {{- $div = $div | append (printf "%s=%q" $k $v | safeHTMLAttr) }}
+    {{- /* written into the highlighted code as text, so the template can not escape them */}}
+    {{- $div = $div | append (printf "%s=\"%s\"" $k (htmlEscape $v)) }}
   {{- end }}
 {{- end }}
 {{- $content = highlight $content $type $options }}
+{{- /* a code block is no stop for the tab key; a browser makes it one by itself once it scrolls */}}
+{{- $content = replace $content "<pre tabindex=\"0\"" "<pre" }}
 {{- $content = replaceRE "^([\\s\\n\\r]*)(<pre\\s+?[\\s\\S]*)$" "${1}<div class=\"highlight\">${2}</div>" $content }}
-{{- $content = replaceRE "(class=\")([^\"]*)\"" (printf "%s" (delimit $div " ")) $content 1 }}
+{{- /* a `$` in a value would otherwise be read as a reference to a group of the expression */}}
+{{- $content = replaceRE "(class=\")([^\"]*)\"" (replace (delimit $div " ") "$" "$$") $content 1 }}
 {{- if and $title (not $hl_inline) }}
   {{- partial "shortcodes/tab.html" (dict
     "page"  $page
